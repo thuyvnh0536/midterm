@@ -1,0 +1,41 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ===== Môi trường ảo =====
+venv/
+.venv/
+env/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Dữ liệu thô FiinProX (dữ liệu bản quyền, KHÔNG đưa lên GitHub) =====
+data/raw/
+
+# ===== Output chạy thử =====
+scratch_results/
+
+# ===== Output của agent (bỏ dấu # nếu không cần nộp) =====
+# agent_track/run/
+
+# ===== Output phân tích (bỏ dấu # nếu muốn không đẩy kết quả) =====
+# outputs_sector_volatility/
+
+# ===== IDE / Hệ điều hành =====
+.vscode/
+.idea/
+.antigravity/
+.DS_Store
+Thumbs.db
+
+# ===== File tạm Office =====
+~$*
+
+# ===== Bí mật & log =====
+.env
+.env.*
+*.log

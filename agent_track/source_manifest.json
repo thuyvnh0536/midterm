@@ -1,0 +1,33 @@
+{
+  "raw_sha256": {
+    "FiinProX_DE Trading data - Index_&_Sector - Group by date_20261121 (1).xlsx": "3eab2722ef41e8358aade35fac30a5242e466e6028030e5a0db9090d7ec6b1cb",
+    "FiinProX_DE Trading data - Index_&_Sector - Group by date_20261121 (2).xlsx": "ddabde96d01885a82465e1ca9b264a9ff9f6a4155d474f314e54d7c47108c58d",
+    "FiinProX_DE Trading data - Index_&_Sector - Group by date_20261121 (3).xlsx": "b1b3ddcaa093e1ba138d2e4c9e37bf1be623888ca863e618d812b9183a75c89e",
+    "FiinProX_DE Trading data - Index_&_Sector - Group by date_20261121 (4).xlsx": "34ee81bdfb0bb4a51eb5b8eec084db49d3226c838e1acc34e71262f0939e54ae",
+    "FiinProX_DE Trading data - Index_&_Sector - Group by date_20261121 (5).xlsx": "d289f17379e0e40a39fba751c1f6037aba38dc4b13f5320a634f0ee4317ef3c8"
+  },
+  "method_sha256": {
+    "analysis/analysis_config.py": "b400028339338093ed5b7877aea67baa6447a5419acce5bffd7523d605f8e9e9",
+    "analysis/data_processing.py": "fe2619fada3c0ad27f8593067e1ad708e32d1446ab3904beb93af57b7263a6b2",
+    "analysis/time_series.py": "0680b137fdb4ca6abdcddab6359911deb4f32ae0050ca52616b6a07e4a8b7010",
+    "analysis/sector_interactions.py": "39f256a2788416b54d3add248d26df475ca1cb12136b24ab893d3aff362ee2d0",
+    "analysis/risk_analysis.py": "66022c875b2594d31a95ca7181c6608165534eba06d3a6a9d32de0ec1a032f86"
+  },
+  "artifact_sha256": {
+    "03_model_samples.csv": "4c26b7ca14a65213c7c17c507a96d19189c624077973a131ddafc7dbd3ab2e4a",
+    "03_arma_selection.csv": "b83f1d17942742e2f006682243ef8b3386b61cd486efeb432bf702ac06e0a6f8",
+    "03_arma_parameters.csv": "127863a8ad3908f54b9b3b20f4bb7b9a02dae895a584e2701711d9d8c86a101d",
+    "03_training_mean_innovations.csv": "d8877d4d73bc5670a793459dd8e4bbeb5bd17ac9da65da6e997a7a0980ccb605",
+    "04_volatility_model_estimates.csv": "891adb1ae0af0706458ae6339ca0a31527975ff18477cf4d916d5bd71765dda6",
+    "04_volatility_parameters.csv": "f594650fd4da708d0ad01373fa18577dc020ab156faa4f87e43e45e3d93a32b9",
+    "05_var_summary.csv": "9bd35ba59dd57400ca37fc6a850e066ec6cc9b8525ecde8540d794e6a93b6d48",
+    "05_var_granger_pairs.csv": "de347224cfad5432957260d70c631127db453925da9c75e7ae70c0f35abc37ba",
+    "05_ccc_dcc_fit.csv": "726e5c38d65a7d980ff7835c34a9c740755ddad07e1c4d36d7114ba8ea8b6269",
+    "05_dcc_regime_summary.csv": "693ba66d3e7e6d65c34a59b1cf7dd70a27244059ed780d7f80d9b205400f9d9e",
+    "05_ccc_dcc_pair_summary.csv": "d3dfa501de98d3666dafb20ee3f06aa802676e7dc43755f089e7f1725908922f",
+    "07_daily_volatility_forecasts.csv": "c018c60780c0eeb55f2e7cc272cfa9587b341cc36d0025284d29fc936634a0b1",
+    "07_model_refits.csv": "8fe5697f25da30e821395565675addf977810f9f3fafd1df7f6bb355220b07ab",
+    "07_out_of_sample_scores.csv": "95a63fe53706f7bb9e043709c98190467137408a284da8e3c9aaf52e595a1c57",
+    "07_standardized_residual_tests.csv": "4a41555d8c61b54dbced95fec59f6fa1b6f8541017dd0c09f25b31e88d4be45a"
+  }
+}
