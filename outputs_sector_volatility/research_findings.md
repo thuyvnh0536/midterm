@@ -38,4 +38,4 @@ The risk evaluation contains 80 sector–model–confidence results. At 99%, the
 
 A sector's volatility level, the persistence of a shock and the length of high-risk spells are distinct results. Use the paired bootstrap for cross-sector differences, the subperiod table for regime sensitivity and the forecast comparisons for performance in the holdout. The five baskets differ in ICB breadth and historical weights are unavailable. A mechanism remains a hypothesis until evidence tied to that mechanism is tested against dated sector results.
 
-[Economic context, practical implications and sources](../economic_context.md)
+[Economic context, practical implications and sources](economic_context.md)

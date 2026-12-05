@@ -1,42 +1,121 @@
-# Group 10 midterm T8
+# Uncertainty Is the New Normal
 
-## Reproduce the analysis
+### Volatility, persistence and tail risk across five Vietnamese equity sectors, 2015–2026
 
-Extract the complete ZIP, open a terminal in that directory, and use Python 3.12.
+*Group 10 · Midterm project T8 · NHAE408 · [GitHub](https://github.com/thuyvnh0536/midterm)*
+
+---
+
+## Why this project
+
+Prices tell you where a market has been. **Volatility tells you what it cost to get there**, and what a bank, a fund or an investor must be ready for tomorrow.
+
+This project measures that cost for five FiinProX sector indices (Banks, Technology, Consumer Goods, Real Estate and Steel) and asks four questions:
+
+1. **How strong** are the swings, and what shape do returns take?
+2. **How long** does a volatility shock last before it fades?
+3. **Do sectors move together**, especially under stress, and does one sector help forecast another?
+4. **Do the risk forecasts hold up** on days the model has never seen?
+
+The short answer: strength, duration and co-movement are three different dimensions of risk, and the statistics are far more certain about some than about others. The full evidence is in `outputs_sector_volatility/research_findings.md`.
+
+## At a glance
+
+| | |
+|---|---|
+| **Data** | Five FiinProX sector indices, 2,967 prices and 2,966 log returns per sector |
+| **Split** | 2,224 training sessions, 742 out-of-sample test sessions, rolling 1,000-session window |
+| **Models** | Rolling SD, EWMA, GARCH(1,1)-n and -t, GJR-t, EGARCH-t, VAR, CCC and DCC |
+| **Risk measures** | One-session VaR and ES at 95% and 99%, eight methods, 80 sector-method-level combinations |
+| **Inference** | Kupiec, Christoffersen, DQ, Basel traffic light, FZ0, Diebold–Mariano, block bootstrap with Holm correction |
+| **Runtime** | Python 3.12, fully offline after installing dependencies |
+
+---
+
+## Quick start
+
+Extract the complete ZIP, open a terminal in that directory and run:
 
 ```bash
 python -m pip install -r requirements.txt
 python run_analysis.py
 ```
 
-The notebook `midterm_template.ipynb` uses the same Python modules as the command. It includes the seven outputs, methodology, research findings, limitations and references. Use JupyterLab or VS Code to run all cells in order. The packaged CSVs and PNGs are under `outputs_sector_volatility/`. The five original exports under `data/raw/` are the only input time series. The analysis works offline after dependency installation.
+The notebook `midterm_template.ipynb` uses the same Python modules as the command. It contains the seven outputs, methodology, research findings, limitations and references. Open it in JupyterLab or VS Code and run all cells in order.
 
-For a development smoke run, pass `--bootstrap-reps 39 --output-dir scratch_results`. For the research results, use the default 399 bootstrap draws. At block length 40 the volatility tests also use 399 draws, and the GARCH-t persistence sensitivity uses 199 refits. Allow a few minutes for all model and bootstrap fits. On systems using multithreaded OpenBLAS, running with a single BLAS thread can reduce overhead from repeatedly fitting small time-series models.
+Packaged CSV and PNG results live in `outputs_sector_volatility/`. The five original exports in `data/raw/` are the only input time series.
 
-## How the files fit the outline
+### Run modes
 
-| Output | Module and main results |
+| Goal | Command | Notes |
+|---|---|---|
+| Research results | `python run_analysis.py` | Default 399 bootstrap draws. At block length 40 the volatility tests also use 399 draws, and the GARCH-t persistence sensitivity uses 199 refits. Allow a few minutes. |
+| Development smoke run | `python run_analysis.py --bootstrap-reps 39 --output-dir scratch_results` | Fast check that the pipeline runs end to end. Not for reporting. |
+
+> **Performance tip.** On systems using multithreaded OpenBLAS, running with a single BLAS thread reduces the overhead of repeatedly fitting small time-series models.
+
+---
+
+## Project map
+
+| Output | Module | What it delivers |
+|---|---|---|
+| **1** · Data | `data_processing.py` | Price extraction, aligned log, absolute and squared returns, provenance, date coverage and quality audit |
+| **2** · Stylized facts | `data_processing.py` | Descriptive statistics, distribution plots, stationarity, serial dependence, clustering, asymmetry and aggregation |
+| **3** · Conditional mean | `time_series.py` | Train-only mean selection and innovation diagnostics |
+| **4** · Volatility and persistence | `time_series.py` | Rolling SD, EWMA, univariate GARCH family, persistence and half-life |
+| **5** · Sector interactions | `sector_interactions.py` | VAR, Granger tests, impulse responses, FEVD, CCC and DCC-GARCH |
+| **6** · Downside risk | `risk_analysis.py` | Rolling one-session VaR and ES at 95% and 99%, benchmarks, rankings, high-risk spells |
+| **7** · Evaluation and significance | `time_series.py`, `risk_analysis.py`, `inference.py` | Residual diagnostics, volatility losses, DM tests, backtesting, cross-sector bootstrap, robustness |
+
+### Supporting documents
+
+| File | Purpose |
 |---|---|
-| 1 | `data_processing.py` · price extraction, aligned log/absolute/squared returns, provenance, date coverage and quality audit |
-| 2 | `data_processing.py` · descriptive statistics, distribution plots, stationarity, serial dependence, clustering, asymmetry and aggregation |
-| 3 | `time_series.py` · conditional-mean selection and innovation diagnostics |
-| 4 | `time_series.py` · rolling SD, EWMA and univariate GARCH family, persistence and half-life |
-| 5 | `sector_interactions.py` · VAR, Granger, impulse responses, FEVD, CCC/DCC-GARCH |
-| 6 | `risk_analysis.py` · rolling one-session VaR and ES at 95% and 99%, benchmarks, risk ranking and high-risk spells |
-| 7 | `time_series.py`, `risk_analysis.py` and `inference.py` · residual diagnostics, volatility losses, DM, backtesting, cross-sector bootstrap and robustness |
+| `outputs_sector_volatility/research_findings.md` | Links each measured result to the study questions |
+| `outputs_sector_volatility/economic_context.md` | Cited economic background for interpretation |
 
-`OUTLINE_AUDIT.md` compares the previous ZIP with the Group 10 outline. `economic_context.md` provides cited context. `outputs_sector_volatility/research_findings.md` connects measured results to the study questions. The analysis uses five sectors in line with the research question and supplied workbooks, including the source label `Consumer Goods L1`.
+---
+## Known data limitations
 
-## Agent Track và live demo
+Provider documentation describes Vietnam-adapted ICB classification and market-cap weighting. The raw exports contain **no constituent histories or weights**, so constituent concentration, binding price limits and historical methodology changes cannot be separated from sector effects.
 
-Mở `LIVE_DEMO.html` ngay trong thư mục giải nén để trình bày bản chạy của nhóm.
-File mở trực tiếp trên trình duyệt và có sẵn kịch bản trình bày hai phút.
-Sau khi cài thư viện ở trên, chạy lại cùng kịch bản bằng:
+---
+
+## Agent Track and live demo
+
+A multi-agent workflow (data, EDA, model, dependence, risk, critic, reporter) re-runs the risk analysis with an audit trail. In the demo, the Critic catches a deliberately injected Normal-distribution choice that contradicts the fat-tail evidence, and the risk numbers are recomputed.
+
+**Live demo.** Open `LIVE_DEMO.html` directly in your browser from the extracted folder. It includes a two-minute presentation script.
+
+**Re-run the same scenario** after installing the dependencies above:
 
 ```bash
 python agent_track/multi_agent_risk.py --inject-normal
 ```
 
-Xem [hướng dẫn Agent Track](agent_track/README.md) để chạy planner cố định hoặc LLM,
-đọc kết quả, chạy lại từ nguồn và duyệt bản báo cáo nháp. Mở
-`agent_track/APPENDIX_C.docx` để đưa Phụ lục C vào báo cáo nhóm.
+See the [Agent Track guide](agent_track/README.md) to run the fixed or LLM planner, read the outputs, rerun from source and review the draft report. Open `agent_track/APPENDIX_C.docx` to add Appendix C to the group report.
+
+---
+
+## Credits
+
+| Role | Name | Student ID |
+|---|---|---|
+| Team member | *Vo Ngoc Hong Thuy* | *2412345079* |
+| Team member | *Nguyen Diep Minh Thu* | *2412345080* |
+| Team member | *Nguyen Bao Trang* | *2412345008* |
+| Team member | *Nguyen Hoang Khanh Linh* | *2412345042* |
+| Team member | *Danh Thi Bich Ngoc* | *2412345053* |
+
+**Instructor / supervisor:** *Le Thanh Trung*
+
+**Course:** NHAE408 · *Foreign Trade University / Finance and Banking Faculty* · *Semester 1, 2026-2027*
+
+**Data provider:** FiinProX
+
+**Acknowledgements:** *Special thanks to Generative AI tools, including Claude, Antigravity, ChatGPT, and Microsoft Gemini.*
+
+---
+
+<sub>Group 10 · NHAE408 · Uncertainty Is the New Normal</sub>

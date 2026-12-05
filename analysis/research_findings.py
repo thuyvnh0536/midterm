@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-CONTEXT = Path(__file__).resolve().parent.parent / "economic_context.md"
+CONTEXT = Path(__file__).resolve().parent.parent / "outputs_sector_volatility" / "economic_context.md"
 
 
 def _name_pair(row):
@@ -183,7 +183,7 @@ def write_findings(data, fit, interactions, risk, backtest, inference, config, o
         "differ in ICB breadth and historical weights are unavailable. A mechanism remains a hypothesis "
         "until evidence tied to that mechanism is tested against dated sector results.",
         "",
-        "[Economic context, practical implications and sources](../economic_context.md)",
+        "[Economic context, practical implications and sources](economic_context.md)",
         "",
     ])
     findings = "\n".join(lines)
