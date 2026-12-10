@@ -1,0 +1,31 @@
+
+\chapter{Data}
+\label{ch:data}
+
+\section{Sources and Sample}
+The inputs are five Excel exports from the FiinPro X Data Explorer, under Index \& Sector and grouped by date (FiinPro X, n.d.-a). We read the daily closing index level (index points) and keep the source labels Banks L1, Technology L1, Consumer Goods L1, Real Estate L2 and Steel L4 unchanged (Table~\ref{tab:inputs}).
+
+\begin{table}[!htbp]
+\tabfont\centering
+\caption{Input workbooks and selected observations}\label{tab:inputs}
+\begin{tabular}{lrrl}
+\toprule
+Sector label & Rows read & Rows selected (dates) & Workbook status\\
+\midrule
+Banks L1 & 14,057 & 2,967 & Read\\
+Technology L1 & 40,271 & 2,967 & Read\\
+Consumer Goods L1 & 135,848 & 2,967 & Read\\
+Real Estate L2 & 28,703 & 2,967 & Read\\
+Steel L4 & 5,156 & 2,967 & Read\\
+\bottomrule
+\end{tabular}
+\tabnote{Note. Source: 01\_input\_sources.csv. ``Rows selected'' counts the closing levels on the five synchronized dates.}
+\end{table}
+
+Selecting and matching the dates leaves 2,967 synchronized closing levels per sector from 5 January 2015 to 20 November 2026, generating 2,966 daily log returns (with the first return dated 6 January 2015). For estimation and out-of-sample evaluation, the sample is split chronologically into a training set of 2,224 returns (6 January 2015 to 27 November 2023) and a holdout set of 742 returns (28 November 2023 to 20 November 2026). Because residual-based multivariate procedures require an extra one-session lag alignment after ARMA filtering, the DCC regime series starts on 7 January 2015 and the matched block-bootstrap sample contains 2,223 observations.
+
+\section{Index Construction and Its Consequences}
+FiinGroup describes a Vietnam-adapted Industry Classification Benchmark with banks at Level 1 and market-capitalization-weighted sector indices (FiinPro X, n.d.-b, n.d.-c). Our series sit at different classification levels (L1, L2 and L4), so the baskets differ in breadth, and dated constituents, realized weights, free-float or capping rules and index-construction changes remain unverified. We therefore call the series Vietnamese FiinPro X sector indices and study closing-level changes as returns.
+
+\section{Cleaning, Alignment and Price Limits}
+We select each index by its source label, match the five series by trading date (as the VAR and DCC analysis requires) and flag unusually large moves. Trading bands limit how far an individual security can move from its reference price (Vietnam Exchange, 2026, Arts. 31--32), and testing compliance would require constituent prices, so with index closes only our screening threshold is a data-quality flag, not a legality test. Data screening confirms no missing or invalid closing prices on observed trading days, no duplicate records, and no single-day index movement exceeding 10\% in absolute value. However, 57 weekday gaps remain across the calendar span and require verification against the official Vietnamese exchange trading calendar, as they likely reflect public holidays or scheduled market closures rather than missing observations. The largest daily moves in the sample are $-7.49\%$ (Steel L4) and $+8.26\%$ (Consumer Goods L1), and we retain them.

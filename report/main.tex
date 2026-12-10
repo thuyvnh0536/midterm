@@ -1,0 +1,488 @@
+% FOREIGN TRADE UNIVERSITY
+% HO CHI MINH CITY CAMPUS
+% APPLIED TECHNOLOGY IN FINANCE AND BANKING (NHAE408)
+%
+% MIDTERM GROUP ESSAY - GROUP 10, TOPIC T8
+%
+% BUILD: XeLaTeX
+
+\documentclass[12pt,oneside]{book}
+
+% 1. PAGE LAYOUT
+\usepackage[
+    a4paper,
+    left=0.8in,
+    right=0.6in,
+    top=0.7in,
+    bottom=0.7in,
+    bindingoffset=0in,
+    headheight=14pt,
+    headsep=0.2in,
+    footskip=0.3in
+]{geometry}
+
+% 2. FONTS AND TYPOGRAPHY
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+
+\usepackage{microtype}
+\usepackage{setspace}
+
+% Paragraph formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Default line spacing
+\onehalfspacing
+
+
+% 3. MATHEMATICS AND GENERAL PACKAGES
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage{amsfonts}
+\usepackage{amscd}
+\usepackage{mathbbol}
+\usepackage{graphicx}
+\usepackage{footnote}
+\usepackage{blindtext}
+
+
+% 4. TABLE FORMATTING
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+\renewcommand{\arraystretch}{1.2}
+
+% Table font: minimum 11pt
+\newcommand{\tabfont}{\fontsize{11}{13.5}\selectfont}
+
+\newcommand{\tabnote}[1]{%
+    \par\vspace{3pt}
+    {\tabfont\noindent #1\par}
+}
+
+\newcommand{\cell}[2]{%
+    \shortstack[r]{#1\\(#2)}
+}
+
+
+% 5. HYPERLINKS AND REFERENCES
+\usepackage{hyperref}
+
+\urlstyle{same}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black
+}
+
+
+% 6. CHAPTER AND SECTION FORMATTING
+\usepackage{titlesec}
+\titleclass{\chapter}{straight}
+% Chapter headings
+\titleformat{\chapter}[hang]
+    {\normalfont\Large\bfseries}
+    {\thechapter.}
+    {0.8em}
+    {}
+
+\titlespacing*{\chapter}
+    {0pt}
+    {24pt}
+    {20pt}
+
+% Section headings
+\titleformat{\section}
+    {\normalfont\large\bfseries}
+    {\thesection}
+    {0.8em}
+    {}
+
+\titlespacing*{\section}
+    {0pt}
+    {16pt}
+    {7pt}
+
+% Subsection headings
+\titleformat{\subsection}
+    {\normalfont\normalsize\bfseries}
+    {\thesubsection}
+    {0.8em}
+    {}
+
+\titlespacing*{\subsection}
+    {0pt}
+    {12pt}
+    {5pt}
+
+% Subsubsection headings
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\itshape\bfseries}
+    {\thesubsubsection}
+    {0.8em}
+    {}
+
+\titlespacing*{\subsubsection}
+    {0pt}
+    {10pt}
+    {4pt}
+
+
+% 7. TABLE OF CONTENTS
+\usepackage{tocloft}
+
+\renewcommand{\contentsname}{Table of Contents}
+
+\renewcommand{\cftchapleader}
+    {\cftdotfill{\cftdotsep}}
+
+
+% 8. THEOREM ENVIRONMENTS
+\theoremstyle{plain}
+
+\newtheorem{theorem}[subsection]{Theorem}
+\newtheorem{proposition}[subsection]{Proposition}
+\newtheorem{lemma}[subsection]{Lemma}
+\newtheorem{corollary}[subsection]{Corollary}
+\newtheorem{conjecture}[subsection]{Conjecture}
+\newtheorem{principle}[subsection]{Principle}
+\newtheorem{claim}[subsection]{Claim}
+
+\theoremstyle{definition}
+
+\newtheorem{definition}[subsection]{Definition}
+\newtheorem{problem}{Problem}
+
+\theoremstyle{remark}
+
+\newtheorem{example}{Example}
+\newtheorem{examples}{Examples}
+\newtheorem*{remark}{Remark}
+\newtheorem*{remarks}{Remarks}
+
+
+% 9. CUSTOM COMMANDS AND FIGURE SETTINGS
+\newcommand{\Z}{\mathbb Z}
+
+% Folder containing exported figures
+\newcommand{\figdir}{../outputs_sector_volatility}
+
+% Figure filenames
+\newcommand{\figPrices}{02_figure_1_closing_levels.png}
+\newcommand{\figReturns}{02_figure_2_log_returns.png}
+\newcommand{\figQQ}{02_figure_3_qq_and_absolute_returns.png}
+\newcommand{\figACF}{02_figure_4_autocorrelations.png}
+\newcommand{\figCondVol}{04_conditional_volatility.png}
+\newcommand{\figDCC}{05_ccc_dcc_correlations.png}
+\newcommand{\figVaRBanks}{06_Banks_L1_var_es_99.png}
+\newcommand{\figVaRConsumer}{06_Consumer_Goods_L1_var_es_99.png}
+\newcommand{\figVaRRealEstate}{06_Real_Estate_L2_var_es_99.png}
+\newcommand{\figVaRSteel}{06_Steel_L4_var_es_99.png}
+\newcommand{\figVaRTechnology}{06_Technology_L1_var_es_99.png}
+\newcommand{\figRollVol}{07_rolling_volatility.png}
+
+% Safe image inclusion:
+% If the requested image is unavailable, display a placeholder.
+
+\newcommand{\safeimg}[3]{%
+    \IfFileExists{\figdir/#1}
+        {\includegraphics[width=#2,height=0.88\textheight,keepaspectratio]{\figdir/#1}}
+        {%
+            \IfFileExists{\figdir/figures/#1}
+                {\includegraphics[width=#2,height=0.88\textheight,keepaspectratio]{\figdir/figures/#1}}
+                {%
+                    \IfFileExists{#1}
+                        {\includegraphics[width=#2,height=0.88\textheight,keepaspectratio]{#1}}
+                        {%
+                            \fbox{%
+                                \parbox[c][#3][c]{#2}{%
+                                    \centering
+                                    \itshape
+                                    Chart not found:
+                                    \texttt{%
+                                        \expandafter\detokenize
+                                        \expandafter{#1}%
+                                    }
+                                }
+                            }
+                        }
+                }
+        }
+}
+
+% Proof-ending symbol
+\def\endprf{%
+    \hfill
+    {\vrule height6pt width6pt depth0pt}
+    \medskip
+}
+
+
+% 10. DOCUMENT SETTINGS
+\setcounter{chapter}{0}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+\pagestyle{plain}
+
+
+% DOCUMENT START
+\begin{document}
+
+
+% PART I. FRONT MATTER
+
+\frontmatter
+
+% 1. TITLE PAGE
+
+\begin{titlepage}
+
+\thispagestyle{empty}
+
+\begin{center}
+
+\vspace*{0.15in}
+
+{\large\bfseries
+FOREIGN TRADE UNIVERSITY\\
+HO CHI MINH CITY CAMPUS
+}
+
+\vspace{8pt}
+
+{\normalsize
+Applied Technology in Finance and Banking (NHAE408)
+}
+
+\vspace{18pt}
+
+% University logo
+\IfFileExists{Logo FTU.png}
+    {\includegraphics[height=1.35in]{Logo FTU.png}}
+    {%
+        \fbox{%
+            \parbox[c][1.35in][c]{1.35in}{%
+                \centering
+                \itshape
+                Logo FTU.png not found
+            }
+        }
+    }
+
+\vspace{25pt}
+
+
+% REPORT TITLE
+{\Large\bfseries
+VOLATILITY, PERSISTENCE, DYNAMIC CORRELATIONS AND DOWNSIDE RISK ACROSS FIVE VIETNAMESE EQUITY SECTORS
+}
+
+\vspace{27pt}
+
+
+% REPORT TYPE
+{\large\bfseries
+MIDTERM GROUP ESSAY
+}
+
+\vspace{8pt}
+
+{\normalsize
+Topic: T8 \quad $\cdot$ \quad Group: 10
+}
+
+\vspace{24pt}
+
+
+% GROUP MEMBERS
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{0.88\textwidth}{
+    >{\centering\arraybackslash}p{0.12\textwidth}
+    >{\raggedright\arraybackslash}X
+    >{\centering\arraybackslash}p{0.27\textwidth}
+}
+
+\toprule
+
+\textbf{No.} &
+\textbf{Full Name} &
+\textbf{Student ID}
+\\
+
+\midrule
+
+1 & Danh Thị Bích Ngọc & 2412345053 \\
+
+2 & Nguyễn Hoàng Khánh Linh & 2412345042 \\
+
+3 & Võ Ngọc Hồng Thuỷ & 2412345079 \\
+
+4 & Nguyễn Bảo Trang & 2413345008 \\
+
+5 & Nguyễn Diệp Minh Thư & 2412345080 \\
+
+\bottomrule
+
+\end{tabularx}
+
+\vspace{22pt}
+
+
+% INSTRUCTOR
+
+{\normalsize
+\textbf{Instructor:} Dr. Le Trung Thanh
+}
+
+\vfill
+
+
+% DATE AND LOCATION
+
+{\normalsize
+Ho Chi Minh City, December 2026
+}
+
+\end{center}
+
+\end{titlepage}
+
+
+
+% 2.ABSTRACT
+
+\input{abstract}
+
+\newpage
+
+
+% 3. ACKNOWLEDGEMENTS
+
+\chapter*{Acknowledgements}
+
+Our group would like to thank Dr. Lê Trung Thành for his guidance throughout the course Applied Technology in Finance and Banking (NHAE408). This means a lot for us to complete this report.
+
+\newpage
+
+
+% 4. DECLARATION OF GENERATIVE AI USE
+
+\chapter*{Declaration of Generative AI Use}
+
+We declare that generative artificial intelligence (AI) tools were used in this essay as follows:
+
+\medskip
+
+\begin{itemize}
+
+    \item \textbf{AI Tool(s) Used:}
+    Claude (Anthropic).
+
+    \item \textbf{Sections/Pages:}
+    Typesetting of the whole report in \LaTeX{} and condensing of the text to meet the page limit.
+
+    \item \textbf{Purpose:}
+    Converting the group's manuscript into the thesis template and shortening the text; no new data or results were produced.
+
+    \item \textbf{Verification Process:}
+    The typeset report was checked against the group's original manuscript, tables and charts.
+
+\end{itemize}
+
+Detailed documentation of use is available in Appendix B.
+
+\newpage
+
+
+% 5. TABLE OF CONTENTS
+
+\tableofcontents
+
+\newpage
+
+
+% 6. LIST OF TABLES
+
+\listoftables
+
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\newpage
+
+
+% 7. LIST OF FIGURES
+
+\listoffigures
+
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\newpage
+
+
+% 8. LIST OF ABBREVIATIONS
+
+\chapter*{List of Abbreviations}
+
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\input{abbreviations}
+
+\newpage
+
+
+% PART II. MAIN MATTER
+
+\mainmatter
+
+% MAIN TEXT TYPOGRAPHY
+
+% 11pt font with 1.5 line spacing
+\fontsize{11}{16.5}\selectfont
+
+\onehalfspacing
+
+% 1. INTRODUCTION
+
+\input{introduction}
+
+% 2. DATA
+
+\input{data}
+
+% 3. EXPLORATORY ANALYSIS
+
+\input{exploratory}
+
+% 4. METHODOLOGY
+
+\input{methodology}
+
+% 5. RESULTS
+
+\input{results}
+
+% 6. CONCLUSION
+
+\input{conclusion}
+
+% PART III. REFERENCES
+
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\include{references}
+
+% PART IV. APPENDICES
+
+\include{appendix}
+
+% END OF DOCUMENT
+
+\end{document}

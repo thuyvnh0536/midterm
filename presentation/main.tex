@@ -1,0 +1,926 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% Design refresh only: slide content, calculations, labels and results are retained.
+\usepackage[utf8]{inputenc}
+\usepackage{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usetikzlibrary{shadows}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+
+% ---------- Professional visual system ----------
+% Deep navy + restrained teal + warm gold accent.
+\definecolor{primary}{HTML}{10243A}
+\definecolor{secondary}{HTML}{1596A6}
+\definecolor{accent}{HTML}{D99A32}
+\definecolor{bglight}{HTML}{F4F7FA}
+\definecolor{textdark}{HTML}{243447}
+\definecolor{textlight}{HTML}{FFFFFF}
+\definecolor{muted}{HTML}{718096}
+\definecolor{border}{HTML}{DCE4EC}
+\definecolor{softteal}{HTML}{EAF5F6}
+\definecolor{softgold}{HTML}{FBF5E9}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\setbeamercolor{background canvas}{bg=bglight}
+\setbeamercolor{normal text}{fg=textdark,bg=bglight}
+\setbeamercolor{structure}{fg=secondary}
+\setbeamercolor{frametitle}{fg=textlight,bg=primary}
+\setbeamercolor{titlelike}{fg=primary}
+\setbeamercolor{item}{fg=secondary}
+\setbeamercolor{subitem}{fg=secondary!85}
+\setbeamercolor{subsubitem}{fg=secondary!70}
+\setbeamercolor{block title}{bg=softteal,fg=primary}
+\setbeamercolor{block body}{bg=white,fg=textdark}
+\setbeamercolor{footline}{fg=muted,bg=bglight}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\scriptsize}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+
+\setbeamersize{text margin left=0.72cm,text margin right=0.72cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\leftmargini}{1.35em}
+\setlength{\leftmarginii}{1.2em}
+\setlength{\leftmarginiii}{1.1em}
+\setbeamertemplate{itemize item}{\raise0.15ex\hbox{\color{secondary}\small$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\raise0.1ex\hbox{\color{accent}\scriptsize$\bullet$}}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+
+% Consistent breathing room in lists without changing their content.
+\AtBeginEnvironment{itemize}{\setlength{\itemsep}{3pt}\setlength{\topsep}{3pt}\setlength{\parsep}{0pt}}
+\AtBeginEnvironment{enumerate}{\setlength{\itemsep}{3pt}\setlength{\topsep}{3pt}\setlength{\parsep}{0pt}}
+
+% Refined title bar and unobtrusive footer.
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4.7ex,dp=1.45ex,leftskip=0.72cm,rightskip=0.72cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+  \color{secondary}\hrule height 1.2pt
+}
+\setbeamertemplate{footline}{
+  \ifnum\insertframenumber>1
+    \begin{beamercolorbox}[wd=\paperwidth,ht=3.1ex,dp=1.15ex,leftskip=0.72cm,rightskip=0.72cm]{footline}
+      \scriptsize
+      \insertshortauthor\hfill\insertshorttitle\hfill
+      \color{secondary}\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}
+  \fi
+}
+
+% Reusable content box: clean white surface, subtle border and compact title.
+\newtcolorbox{defenseblock}[1]{
+  enhanced,
+  colback=white,
+  colframe=border,
+  coltitle=primary,
+  colbacktitle=softteal,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=2mm,
+  boxrule=0.55pt,
+  borderline west={1.5pt}{0pt}{secondary},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=4pt,after skip=4pt,
+  shadow={0.6mm}{-0.6mm}{0mm}{black!7}
+}
+
+\makeatletter
+\setbeamertemplate{title page}{
+  \begin{minipage}[c][\textheight]{\textwidth}
+    \centering
+    \vspace*{0.75cm}
+    {\color{secondary}\rule{2.2cm}{2.2pt}}\par
+    \vspace*{0.65cm}
+    {\LARGE\bfseries\color{textlight}\inserttitle}\par
+    \ifx\insertsubtitle\@empty\else
+      \vspace*{0.35cm}
+      {\large\color{secondary!25!white}\insertsubtitle}\par
+    \fi
+    \vspace*{1.15cm}
+    {\normalsize\bfseries\color{textlight}\insertauthor}\par
+    \vspace*{0.25cm}
+    {\small\color{textlight!78}\insertinstitute}\par
+    \vspace*{0.9cm}
+    {\scriptsize\color{textlight!60}\insertdate}\par
+  \end{minipage}
+}
+\makeatother
+
+\newcommand{\sectionframe}[1]{
+  {\setbeamercolor{background canvas}{bg=primary}
+  \begin{frame}[plain]
+    \centering
+    \vspace*{1.8cm}
+    {\color{secondary}\scriptsize\bfseries\MakeUppercase{SECTION}}\par
+    \vspace*{0.55cm}
+    {\Huge\bfseries\color{textlight}#1}\par
+    \vspace*{0.65cm}
+    {\color{accent}\rule{2.6cm}{2pt}}\par
+  \end{frame}}
+}
+
+% ---------- Figures: path to results folder; shows a placeholder if a file is missing ----------
+\newcommand{\figdir}{../outputs_sector_volatility/}
+\newcommand{\fig}[3][]{%
+  \IfFileExists{\figdir #2}{\includegraphics[width=#3,height=0.74\textheight,keepaspectratio]{\figdir #2}}%
+  {\fbox{\parbox[c][3cm][c]{#3}{\centering\scriptsize\color{muted}Missing figure:\\\detokenize{#2}}}}}
+\newcommand{\figcap}[1]{{\par\vspace{3pt}\centering\scriptsize\color{muted}\textit{#1}\par}}
+\newcommand{\tablehead}[1]{{\color{primary}\bfseries #1}}
+
+% ---------- Metadata ----------
+\title[Volatility \& Risk of Five Vietnamese Sectors]{Volatility and Risk of Five Vietnamese Equity Sectors}
+\subtitle{ATFB Midterm Study Guide --- Group 10}
+\author[Group 10]{Group 10}
+\institute[ATFB]{ATFB \\ Midterm Project}
+\date[December 2026]{December 2026}
+
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=primary}
+\begin{frame}[plain]\titlepage\end{frame}}
+
+\begin{frame}{Agenda}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{defenseblock}{Part 1: Question, Data \& Models}
+        \begin{itemize}
+          \item Prices, returns, volatility, persistence
+          \item Outputs 1--3: data, stylized facts, mean model
+          \item Output 4: volatility and persistence
+          \item Output 5: VAR, Granger, CCC/DCC
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{defenseblock}{Part 2: Risk, Evidence \& Agents}
+        \begin{itemize}
+          \item Outputs 6--7: VaR, ES, backtests, inference
+          \item Problem 3: economic interpretation
+          \item Agent Track: roles, Critic, revision loop
+          \item Live demo, reproducibility, references
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%=============================================================
+\sectionframe{Research Question \& Data}
+
+\begin{frame}{Prices, Returns and Volatility Are Three Different Things}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item \textbf{Example:} an index goes $100 \to 102 \to 100$. It ends flat, yet one up-day and one down-day occurred.
+        \item \textbf{Return:} change between two consecutive closes of a sector. Three prices give two returns.
+        \item \textbf{Volatility:} how wide those moves are.
+        \item \textbf{Persistence:} how slowly a shock fades. \textbf{Half-life} converts it into sessions until half of the effect remains.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{defenseblock}{Headline results}
+        \begin{itemize}
+          \item \textbf{Steel:} highest annualized volatility
+          \item \textbf{Banks:} longest half-life (same GARCH-$t$ specification, training sample)
+          \item Output 7 tests whether such gaps exceed sampling uncertainty
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Measurement & Outputs 1--5: clean data, choose models, measure volatility, persistence and co-movement \\
+    Evidence & Output 6 forecasts loss thresholds; Output 7 backtests them and quantifies gaps \\
+    Interpretation & Problem 3 links results to sector features and flags what needs further checks \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Output 1: From Closing Prices to Synchronized Returns}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{defenseblock}{Data}
+        \begin{itemize}
+          \item Five FiinProX Excel files: Banks L1, Technology L1, Consumer Goods L1, Real Estate L2, Steel L4 (L = classification tier).
+          \item \textbf{2,967} valid prices per sector, 05/01/2015--20/11/2026, giving \textbf{2,966} returns.
+          \item Synchronized table keeps only dates with all five returns; sorted old to new; duplicates merged; conflicting duplicates flagged.
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{defenseblock}{Worked example}
+        Prices 100, 110, 99; daily log return $=100\ln(P_t/P_{t-1})$:
+        \[ +9.53\%,\quad -10.54\% \]
+        Sum $=-1.01\%$, equal to the log return from 100 to 99 (additive across sessions). For $r=-2\%$: $|r|=2\%$, $r^2=4$; $+2\%$ gives identical values.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \textbf{Quality checks:} 0 invalid/missing prices, 0 valid duplicates, 0 moves above 10\% in absolute value; 57 weekday gaps to verify against the official calendar. Weights, constituent prices and methodology history are unavailable.
+\end{frame}
+
+%=============================================================
+\sectionframe{Stylized Facts \& Mean Model}
+
+\begin{frame}{Output 2: Three First Characteristics}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \fig{02_figure_1_closing_levels.png}{\linewidth}
+      \figcap{Closing index levels and rebased indices (first session = 100)}
+      \vspace{2pt}
+      \footnotesize
+      Annualized ($\sqrt{252}$): Steel \textbf{28.80\%} (highest), Consumer Goods \textbf{15.75\%} (lowest). Steel P01 $=-5.55\%$.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{1.9cm}X@{}}
+        \toprule
+        Feature & Evidence and choice \\
+        \midrule
+        Stationarity & ADF/KPSS: log prices consistent with a unit root; returns consistent with stationarity. \textbf{Model returns.} \\
+        Fat tails & Jarque--Bera rejects normality in all five sectors; excess kurtosis 2.11--6.44. \textbf{Compare Normal vs Student-$t$.} \\
+        Loss/gain asymmetry & Negative skewness in all five. Consumer Goods: P01 $-3.10\%$ vs P99 $+2.39\%$. \textbf{Study the loss side separately.} \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{3pt}\scriptsize
+      A small $p$-value means the observed result (or a more extreme one) is rare if the null is true; reject at 5\% when $p<0.05$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 2: From Characteristics to Model Choice}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{3.3cm}X@{}}
+    \toprule
+    4. Return autocorrelation & Max $|$ACF$|\approx 0.114$. Ljung--Box (10 lags) $p<0.05$ in four sectors; Steel $p=0.112$. Check a simple mean model before choosing ARMA. \\
+    5. Volatility clustering & ACF of $|r|$ and $r^2$, Ljung--Box on both, and ARCH-LM all give $p<0.05$ in all five sectors: magnitude is persistent, so try time-varying variance. \\
+    6. Asymmetric response & Regressing next-day $r^2$ on down- vs up-moves: slope gap positive with $p<0.05$ in four sectors; Real Estate $p=0.181$. Descriptive screen motivating GJR-GARCH and EGARCH vs symmetric models. \\
+    7. Aggregational Gaussianity & Non-overlapping blocks of 1, 5, 20 sessions (2,966 / 593 / 148 blocks). Banks excess kurtosis falls 3.71 $\to$ 2.02 at 20 sessions; Real Estate rises 3.27 $\to$ 3.54. Convergence to normality depends on sector and horizon. \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Output 3: Separating the Predictable Part from Shocks}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item \textbf{ACF/PACF:} lag-2 ACF links today to two sessions ago; PACF does so after controlling for lag 1. Ljung--Box up to lag 10 decides whether ARMA is needed.
+        \item \textbf{AR} uses past returns; \textbf{MA} uses past forecast errors. Example: forecast $+0.2\%$, actual $-0.8\%$, error $-1$ pp; MA coefficient $0.3$ lowers today's forecast by $0.3$ pp.
+        \item \textbf{Selection (training set):} Ljung--Box $p\ge0.05\Rightarrow$ constant mean. Otherwise search $p,q\in\{0,1,2\}$; BIC with preference for simpler models within 2 points that pass residual checks.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{defenseblock}{Selected mean models}
+        \small
+        \begin{tabular}{@{}ll@{}}
+          Banks, Technology & ARMA(0,0) \\
+          Consumer Goods, Real Estate & AR(1) \\
+          Steel & MA(1) \\
+        \end{tabular}
+        \vspace{3pt}\\
+        Banks residuals keep some autocorrelation ($p=0.0117$).
+      \end{defenseblock}
+      \vspace{4pt}
+      \footnotesize Shock $\varepsilon$ = actual return minus forecast mean. ARCH-LM detects clustering in all five sectors (largest $p\approx1.6\times10^{-36}$). Output 4 models $\varepsilon$ with zero mean.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%=============================================================
+\sectionframe{Volatility, Persistence \& Dependence}
+
+\begin{frame}{Output 4: Forecasting the Width of Fluctuations}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item $\sigma=\sqrt h$ is per-session volatility in return units ($h=4\Rightarrow\sigma=2$ pp). Shocks $\pm2$ both give $\varepsilon^2=4$.
+        \item \textbf{Rolling SD:} standard deviation of the last 21 residuals.
+        \item \textbf{EWMA:} $h_t=0.94\,h_{t-1}+0.06\,\varepsilon_{t-1}^2$. Example: $h=1$, $\varepsilon=-2\Rightarrow h_{\text{new}}=1.18$, $\sigma\approx1.09$.
+        \item \textbf{GARCH(1,1):} $h_t=\omega+\alpha\,\varepsilon_{t-1}^2+\beta\,h_{t-1}$ ($\alpha$: reaction to the latest shock; $\beta$: carry-over of past variance).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{defenseblock}{Normal vs Student-$t$}
+        \small
+        Standardized shock $z=\varepsilon/\sigma$ has variance 1 in both. Student-$t$ gives more probability to very large shocks; smaller $\nu$ means fatter tails. The same $\sigma$ forecast can therefore imply different VaR thresholds.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 4: Estimated Conditional Volatility}
+  \centering
+  \fig{04_conditional_volatility.png}{0.88\linewidth}
+  \figcap{Per-session volatility estimates on the training sample; higher lines mean wider expected fluctuations.}
+\end{frame}
+
+\begin{frame}{Output 4: Shock Size and Shock Duration}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \textbf{GJR-$t$:} weight $\alpha$ on $\varepsilon^2$ if $\varepsilon>0$, $\alpha+\gamma$ if $\varepsilon<0$. With $\alpha=0.08,\gamma=0.10$: a $+2$ shock adds 0.32, a $-2$ shock adds 0.72.
+        \item \textbf{EGARCH-$t$:} $\ln h_t=\omega+\alpha(|z|-\sqrt{2/\pi})+\gamma z+\beta\ln h_{t-1}$; $\gamma<0$ makes drops matter more.
+        \item All five sectors: $\gamma>0$ (GJR-$t$), $\gamma<0$ (EGARCH-$t$), each $p<0.05$ individually.
+        \item \textbf{Persistence} $\rho=\alpha+\beta$; \textbf{half-life} $=\ln0.5/\ln\rho$ for $0<\rho<1$ (GJR: $\alpha+\beta+\gamma/2$; EGARCH: $\beta$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}X r r r@{}}
+        \toprule
+        \textbf{Sector} & \textbf{Mean $\sigma$} & \textbf{$\rho$} & \textbf{Half-life} \\
+        \midrule
+        Banks & 1.557\% & 0.9816 & 37.4 \\
+        Technology & 1.405\% & 0.9780 & 31.2 \\
+        Steel & 1.863\% & 0.9750 & 27.4 \\
+        Consumer Goods & 0.980\% & 0.9557 & 15.3 \\
+        Real Estate & 1.280\% & 0.9543 & 14.8 \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      \footnotesize Same GARCH-$t$, training sample: Steel is most volatile; Banks absorbs shocks most slowly. Block bootstrap with Holm correction (Output 7) finds \textbf{no} persistence gap significant at 5\%.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 5: Which Sector Helps Forecast Which?}
+  \small
+  \textbf{VAR} puts the five return series in one system; each sector has an equation. In VAR(1), the Real Estate equation uses yesterday's returns of all five sectors. On 2,224 training sessions (06/01/2015--27/11/2023) BIC selects VAR(0), AIC selects VAR(1); the group uses VAR(1) for exploration.
+  \vspace{0.3cm}
+  \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{3.2cm}>{\raggedright\arraybackslash}p{4.7cm}X@{}}
+    \toprule
+    Check & Result & Interpretation \\
+    \midrule
+    Stability & Spectral radius 0.087 $<1$ & Responses to shocks fade over time \\
+    Joint residual autocorrelation & Classical portmanteau (lag 12) $p=0.0017$ & VAR(1) may omit some dynamics \\
+    Directional Granger & 0 of 20 directions significant at 5\% after Holm & No sufficient evidence of directional predictability \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.2cm}\\
+  Technology $\to$ Real Estate: HAC $p\approx0.014$, rising to \textbf{0.275} after Holm over 20 tests. Economic causality would need a dedicated identification design.
+\end{frame}
+
+\begin{frame}{Output 5: Reading IRF and FEVD}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \fig{05_var_impulse_responses.png}{\linewidth}
+      \figcap{IRF: columns = shocked sector, rows = responding sector.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{IRF:} response after a hypothetical shock; session 0 is the shock session. Real Estate responding to Banks (Cholesky): $\approx0.713$ pp at session 0, $0.067$ at session 1, then near 0.
+        \item \textbf{Cholesky} orthogonalizes contemporaneous errors in a chosen order; with Banks first, its shock may absorb common market moves.
+        \item \textbf{FEVD:} share of forecast-error variance attributed to each shock; shares sum to 100\%. (Variance 2, Banks part 0.5 $\Rightarrow$ 25\%.)
+        \item 10-session horizon: share of Technology's error variance from Banks shocks is \textbf{37.00\%} in the original order vs \textbf{0.09\%} reversed: results are sensitive to ordering.
+        \item Since BIC picks VAR(0) and residual autocorrelation remains, treat IRF/FEVD as \textbf{exploratory}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 5: CCC and DCC --- Do Sectors Move Together?}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \fig{05_ccc_dcc_correlations.png}{\linewidth}
+      \figcap{CCC/DCC conditional correlations and implied volatility; shaded areas mark the two stress windows.}
+      \footnotesize Shocks are divided by GARCH-$t$ volatility ($+2$ pp becomes $+1$ if $\sigma=2\%$, $+2$ if $\sigma=1\%$). \textbf{CCC} keeps correlation fixed; \textbf{DCC} updates it from standardized shocks.
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}X r@{}}
+        \toprule
+        \textbf{Period} & \textbf{DCC corr.} \\
+        \midrule
+        07/01/2015--31/12/2019 & 0.472 \\
+        03/02/2020--30/06/2020 & 0.620 \\
+        03/10/2022--30/12/2022 & 0.645 \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      \scriptsize On 2,223 training sessions DCC improves the correlation log-likelihood by \textbf{169.75} over CCC (in-sample). $a+b=0.9784$: persistence of correlation updating. Higher correlation suggests diversification benefits may shrink; shock transmission to other sectors' variance needs a separate model.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Forecasting Without Knowing the Outcome}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}
+        \item \textbf{Split:} 2,224 training returns (06/01/2015--27/11/2023) and 742 test returns (28/11/2023--20/11/2026) per sector.
+        \item To forecast 28/11/2023, use the preceding \textbf{1,000 sessions} up to 27/11: re-estimate mean coefficients and fit variance on the ARMA errors. Data after the forecast time would be \emph{look-ahead leakage}.
+        \item Every \textbf{20 sessions} the window shifts and parameters are re-estimated; in between, forecasts update daily with new observations.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{defenseblock}{Each forecast is used twice}
+        \small
+        \textbf{Output 6:} mean, $\sigma$ and shock law give VaR and ES.\\[2pt]
+        \textbf{Output 7:} variance forecast $h$ vs proxy $v=\varepsilon^2$ (same ARMA forecast for all volatility models); QLIKE, MSE, MAE averaged over 742 sessions.\\[2pt]
+        \textbf{Diagnostic:} Banks GARCH-$t$ Ljung--Box $p=0.522$ on $z^2$ but $0.027$ on $z$: some mean-level dependence remains at 5\%.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%=============================================================
+\sectionframe{Risk Measurement: VaR \& ES}
+
+\begin{frame}{Output 6: What VaR and ES Measure}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Long position in one sector index for one session. Log loss $L=-r$; forecasts use data through the previous session.
+        \item \textbf{VaR 99\%:} loss threshold expected to be exceeded about 1\% of sessions. \textbf{ES 99\%:} expected loss within the worst 1\%. At 95\% the tail is 5\%. A loss above VaR is an \emph{exceedance}.
+        \item $\text{VaR}=-(\mu+\sigma q)$, $q$ = left-tail quantile; ES replaces $q$ by the mean of the left tail.
+        \item \textbf{Student-$t$:} scale quantile by $\sqrt{(\nu-2)/\nu}$ so shocks have unit standard deviation; fatter tails raise extreme-loss estimates.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{defenseblock}{Check: $\mu=0,\ \sigma=1\%$, Normal}
+        \small
+        \begin{tabular}{@{}lrr@{}}
+          \toprule & VaR & ES \\ \midrule
+          99\% & 2.33\% & 2.67\% \\
+          95\% & 1.64\% & 2.06\% \\
+          \bottomrule
+        \end{tabular}\\[3pt]
+        A 3\% loss exceeds both VaR thresholds.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 6: A Real Session --- Banks L1, 15/04/2024}
+  \begin{columns}[T]
+    \begin{column}{0.36\textwidth}
+      \small
+      EGARCH-$t$ forecast: $\mu\approx0.102\%$, $\sigma\approx1.266\%$, $q\approx-2.629$.
+      \vspace{4pt}
+      \begin{tabularx}{\linewidth}{@{}X r@{}}
+        \toprule
+        VaR 99\% & 3.23\% \\
+        ES 99\% & 4.40\% \\
+        Index move & 551.69 $\to$ 526.22 \\
+        Actual log loss & \textbf{4.73\%} \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      The loss exceeds VaR: one exceedance.
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \centering
+      \fig{06_Banks_L1_var_es_99.png}{\linewidth}
+      \figcap{Red dots: Banks L1 99\% VaR exceedances across the eight models.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 6: Comparing Eight Forecasting Methods}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Historical Simulation:} empirical quantile and tail mean over up to 1,000 sessions.
+        \item \textbf{Variance-Covariance Normal:} window mean and SD with the Normal formula.
+        \item \textbf{EWMA-n:} heavier weight on recent shocks, Normal tail.
+        \item \textbf{GARCH-n / GARCH-$t$:} GARCH dynamics with Normal / Student-$t$.
+        \item \textbf{GJR-$t$, EGARCH-$t$:} up and down shocks affect volatility differently.
+        \item \textbf{FHS GARCH-$t$:} historical shocks divided by volatility; drop first 20 filter observations at each refit; empirical quantile and tail mean rescaled to the forecast day.
+      \end{itemize}
+      All eight use the same 742 sessions at 95\% and 99\%.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{defenseblock}{Assumptions can change rankings}
+        \footnotesize
+        \begin{itemize}
+          \item At 99\% with GARCH-n, Steel ranks first on mean VaR and ES.
+          \item Under GARCH-$t$, Technology moves from 3rd to \textbf{1st}: VaR 4.67\%, ES 6.83\%.
+          \item GARCH-$t$ at 95\%: Technology 3rd on VaR, 1st on ES.
+        \end{itemize}
+      \end{defenseblock}
+      \vspace{4pt}
+      \footnotesize\textbf{High-risk spells:} 90th percentile of each sector's GARCH-$t$ 99\% VaR; consecutive days above it form a spell. Banks and Consumer Goods both average \textbf{6.25} sessions (persistence 0.9816 vs 0.9557). Rank correlation of persistence and duration: 0.56 on only five sectors (descriptive).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%=============================================================
+\sectionframe{Diagnostics, Backtests \& Inference}
+
+\begin{frame}{Output 7: Diagnostics and Scoring Variance Forecasts}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Standardized error $z=e/\sigma$ ($e$ = ARMA forecast error). Error $-2$ pp gives $z=-2$ if $\sigma=1\%$, $z=-1$ if $\sigma=2\%$.
+        \item Ljung--Box on $z$ (10 lags); Ljung--Box on $z^2$ and ARCH-LM check remaining clustering. Training sample: EWMA for Steel still shows clustering on both magnitude tests; Banks GARCH-$t$ keeps a trace in $z$ ($p\approx0.027$).
+        \item The true variance is latent, so use $v=e^2$; all models share the same $v$. Average over 742 sessions; \textbf{lower is better}.
+        \item Banks: EGARCH-$t$ QLIKE $\approx1.2987$ vs GARCH-n $\approx1.3028$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}X c c@{}}
+        \toprule
+        \textbf{Score} & $v{=}4,h{=}1$ & $v{=}4,h{=}2$ \\
+        \midrule
+        MAE $|v-h|$ & 3 & 2 \\
+        MSE $(v-h)^2$ & 9 & 4 \\
+        QLIKE $\ln h+v/h$ & 4 & $\approx2.69$ \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      \scriptsize MSE stresses large errors; MAE uses absolute deviation; QLIKE penalizes large $v$ with small $h$, while $\ln h$ taxes overly high $h$. The table only illustrates the formulas.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 7: VaR Backtests}
+  \footnotesize
+  Exceedance indicator $=1$ if loss $>$ VaR. Over 742 sessions, expected exceedances: \textbf{7.42} (99\%) and \textbf{37.1} (95\%).
+  \vspace{4pt}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{2.4cm}X@{}}
+        \toprule
+        Kupiec UC & Does the exceedance rate match 1\% / 5\%? \\
+        Christoffersen IND & Do exceedances cluster in consecutive sessions (pairs 00, 01, 10, 11)? \\
+        Christoffersen CC & Are frequency and independence jointly consistent? \\
+        Dynamic Quantile & Correct frequency, and do 4 lagged sessions predict the next exceedance? \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{3pt}\\
+      DQ drops the first 4 sessions (738 left); $p$-values come from simulated independent exceedances and are blank when there is no variation. \textbf{Basel traffic light} (last 250 sessions, 99\%): green 0--4, yellow 5--9, red $\ge10$.
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{defenseblock}{Banks L1, 99\%}
+        \scriptsize
+        \textbf{EGARCH-$t$:} 7 exceedances; Kupiec $p=0.876$, CC $p=0.924$, DQ $p=0.087$: none rejected at 5\%; 1 exceedance in last 250 (green).\\[2pt]
+        \textbf{EWMA-n:} 17 exceedances, Kupiec $p\approx0.0025$; 5 in last 250 (yellow).\\[2pt]
+        Few 99\% exceedances limit the power to detect misspecification.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 7: Scoring VaR and ES Forecasts}
+  \small
+  \begin{itemize}
+    \item \textbf{Quantile loss (VaR):} at 99\%, loss above VaR is penalized by $0.99\times$ the excess; VaR above the loss by $0.01\times$ the gap. Smaller is better within a sector and confidence level.
+    \item \textbf{FZ0 (VaR and ES jointly):} per-session score from the VaR excess divided by tail probability $\times$ ES, the VaR/ES ratio and $\log$(ES), minus 1. All 80 sector--method--level combinations have 742 valid FZ0 rows.
+    \item \textbf{ES calibration:} compare mean actual loss to mean forecast ES on exceedance days, and test $g=\text{VaR}-\text{ES}+\text{excess}/\text{tail prob.}$ (mean 0 if well calibrated) with HAC standard errors.
+  \end{itemize}
+  \begin{defenseblock}{A good result can carry a warning --- Technology L1, 99\%}
+    EGARCH-$t$ has the lowest FZ0 of the eight methods ($\approx1.758$), 6 exceedances vs 7.42 expected, CC $p\approx0.822$. Yet the ES-HAC test gives $p\approx0.0011$ with mean $g=-1.33$ pp: forecast ES is high relative to observed excess losses. FZ0 \emph{compares models}; ES-HAC checks \emph{mean calibration}.
+  \end{defenseblock}
+\end{frame}
+
+\begin{frame}{Output 7: From Score Gaps to Statistical Evidence}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Diebold--Mariano:} difference of daily scores (A $-$ B); is the mean gap large relative to its own uncertainty? HAC errors up to 5 lags.
+        \item \textbf{Holm correction} within each sector group and score type: \textbf{0/50} QLIKE comparisons significant at 5\%; \textbf{20/50} for MAE. QLIKE rankings are descriptive.
+        \item \textbf{Block bootstrap:} resample consecutive blocks, the \emph{same} dates for all five sectors (keeps clustering and co-movement); wrap at the sample end; re-estimate volatility and GARCH-$t$ on filtered ARMA residuals (fixed filter). Long clusters may be cut at joins.
+        \item Blocks of 20 and 40 sessions: 399 replications each for volatility; persistence with block 40 uses 199. Holm over 10 pairs per group.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}X c c@{}}
+        \toprule
+        \textbf{Pairs significant (Holm, 5\%)} & \textbf{20} & \textbf{40} \\
+        \midrule
+        Annualized volatility gap & 10/10 & 9/10 \\
+        GARCH-$t$ persistence gap & 0/10 & 0/10 \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      \footnotesize Technology vs Real Estate: annualized volatility gap $\approx1.63$ pp. Block 20: 95\% CI $[0.10,\,3.24]$, Holm $p=0.040$. Block 40: $[-0.30,\,3.30]$, Holm $p=0.085$ (contains 0): this close pair is sensitive to block size.\\[3pt]
+      0/10 on persistence: current data and tests cannot separate sectors, although point estimates and half-lives still show scale.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Output 7: Robustness to Period and Estimation Window}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{defenseblock}{Subsample re-estimation}
+        \small
+        GARCH-n, GARCH-$t$, GJR-$t$ and EGARCH-$t$ re-estimated on the full sample, pre-2020, 2020--2021 and 2022 onward (a retrospective check).\\[3pt]
+        From 2022, GARCH-$t$ persistence for Technology and Real Estate \textbf{reaches 1}: variance has no pull back to a long-run level and the finite half-life formula does not apply.
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{defenseblock}{Rolling vs expanding window}
+        \small
+        1,000-session rolling window vs expanding window (all known history), same 742 sessions and same variance proxy.\\[3pt]
+        QLIKE is lower with the expanding window in \textbf{four} sectors. Real Estate is lower with rolling: $\approx1.8446$ vs $1.8584$.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%=============================================================
+\sectionframe{Economic Interpretation (Problem 3)}
+
+\begin{frame}{Problem 3: Measured Results and Three Testable Channels}
+  \footnotesize
+  Over 2,966 sessions annualized volatility is highest for \textbf{Steel (28.80\%)} and lowest for \textbf{Consumer Goods (15.75\%)}. GARCH-$t$ half-life is longest for \textbf{Banks (37.4)} and shortest for \textbf{Real Estate (14.8)}; after Holm, bootstrap finds no significant persistence gap at 5\%. These are orderings of estimates.
+  \vspace{4pt}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{defenseblock}{Steel}
+        \scriptsize Construction demand and public-investment pace can change volumes; ore, coal and scrap prices can change costs even when volumes are stable. Match high-volatility sessions with construction news, input prices and large-firm news.\\ \textit{Worldsteel Oct-2026 outlook; VNSTEEL Annual Report 2025}
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{defenseblock}{Banks}
+        \scriptsize Investors may revise profit expectations repeatedly on news about bad debt, provisions and funding costs; market-wide moves also affect the whole basket. Compare bad-debt and interest-rate announcement dates with the broad market.\\ \textit{IMF Vietnam consultation 2025}
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{defenseblock}{Real Estate}
+        \scriptsize Refinancing ability, legal progress and purchasing power shape expectations. DCC correlation with banks rose from 0.472 pre-COVID to 0.645 in late 2022: both baskets may respond to credit conditions; direction of transmission stays open.\\ \textit{World Bank Vietnam Economic Update, May 2026, Box 2}
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Problem 3: Technology, Consumer Goods and Users of the Results}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Technology.} On the test sample, mean 99\% ES under GARCH-$t$ is \textbf{6.83\%} log loss, the highest of five sectors in this specification (under GARCH-n it is Steel). Large contracts, IT budgets and long-term growth can quickly change buyers' expectations; FPT illustrates overseas-service demand. Daily weights and contract-announcement dates are needed. \textit{FPT Annual Report 2025}\\[6pt]
+      \textbf{Consumer Goods.} Repeat purchases stabilize some demand; weak purchasing power or higher input costs can still pressure revenue and margins. Lowest annualized volatility, yet a run of \textbf{25} consecutive high-VaR sessions (benchmark: the sector's own 90th percentile of 99\% GARCH-$t$ VaR). Compare with retail data and company reports. \textit{GSO socio-economic report 2025, \S6}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{1.6cm}X@{}}
+        \toprule
+        Banks & Monitor volatility, VaR and ES of traded equity; assess lending risk with borrower and collateral data. \\
+        Funds & Use correlation under stress to judge diversification; fund VaR needs true weights, liquidity and costs. \\
+        Investors & Read volatility, tail loss and duration of elevated risk together, across several models, before interpreting rankings. \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Presenting Results and Limitations: Likely Questions}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{3.4cm}X@{}}
+    \toprule
+    Why is Steel most volatile but Banks has the longer half-life? & Volatility is how wide returns typically swing; half-life is how quickly a variance shock fades in the model. Steel's figure uses the full sample; Banks' half-life uses GARCH-$t$ on the training sample. \\
+    Can we say Banks affect Real Estate? & Higher DCC correlation says the series moved together more in the period. All 20 Granger tests fail to reject after Holm at 5\%. Daily data cannot separate a common shock. \\
+    Is the top model a sure winner? & Lower QLIKE means smaller error on this measure in the test period. Diebold--Mariano finds no QLIKE gap in 50 comparisons after Holm (20/50 for MAE). With rare 99\% exceedances, also read ES and the 95\% level. \\
+    \midrule
+    \textbf{Data for further checks} & \textbf{Constituents and weights} at each date (compare original, equal-weight and ex-largest-stock baskets); five indices cover different classification tiers, so conclusions are tied to the chosen FiinPro X baskets. \textbf{Mechanisms and risk:} credit data, report dates, demand indicators, input prices, a market index to isolate common shocks, intraday prices and actual holdings. \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+%=============================================================
+\sectionframe{Agent Track}
+
+\begin{frame}{Agent Track: How It Connects to the Main Study}
+  \footnotesize
+  An \textbf{agent} is a program component with a specific role, like a team of data checker, model builder, critic and writer. A \textbf{tool} is a Python function an agent calls (e.g.\ compute VaR). Group 10's formulas and data remain the source of every number.
+  \vspace{4pt}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=0.35cm and 0.45cm,
+    every node/.style={font=\tiny, align=center},
+    ag/.style={rectangle, draw=primary, fill=white, thick, rounded corners, minimum width=1.9cm, minimum height=0.6cm},
+    hi/.style={rectangle, draw=secondary, fill=secondary!10, thick, rounded corners, minimum width=1.9cm, minimum height=0.6cm},
+    arrow/.style={thick, ->, >=stealth, color=primary}]
+    \node[hi] (pl) {Planner\\scripted or LLM};
+    \node[hi, right=of pl] (or) {Orchestrator\\policy check};
+    \node[ag, right=of or] (bb) {Blackboard\\state \& hashes};
+    \node[ag, right=of bb] (lg) {Log\\trace.jsonl};
+    \node[ag, below=0.5cm of pl] (da) {DataAgent};
+    \node[ag, right=of da] (ea) {EDAAgent};
+    \node[ag, right=of ea] (ma) {ModelAgent};
+    \node[ag, right=of ma] (de) {DependenceAgent\\VAR, CCC/DCC};
+    \node[ag, below=0.35cm of de] (ri) {RiskAgent\\VaR, ES, backtest};
+    \node[hi, below=0.5cm of ea] (cr) {CriticAgent\\independent checks};
+    \node[ag, right=of cr] (re) {ReporterAgent\\draft};
+    \node[ag, right=of re] (rv) {Reviewer\\approves final};
+    \draw[arrow] (pl)--(or); \draw[arrow,<->] (or)--(bb); \draw[arrow] (bb)--(lg);
+    \draw[arrow] (da)--(ea); \draw[arrow] (ea)--(ma); \draw[arrow] (ma)--(de); \draw[arrow] (ma.south east)--(ri.north west);
+    \draw[arrow] (de.south)--++(0,-0.15)-|(cr.north east); \draw[arrow] (ri.west)-|(cr.north);
+    \draw[arrow] (cr)--(re); \draw[arrow] (re)--(rv);
+    \draw[arrow, dashed, color=secondary] (cr.south)--++(0,-0.3)-|(ma.south) node[pos=0.25, below, color=secondary] {revision request};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Agent Track: Stage Mapping and Roles}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{1.6cm}X@{}}
+        \toprule
+        Data & Output 1: filter rules and synchronized returns \\
+        EDA & Output 2: fat tails, clustering; agent decides on the training set only \\
+        Model & Outputs 3--5: mean, volatility and cross-sector models \\
+        Risk & Outputs 6--7: VaR, ES, backtest functions (full inference stays in the main study) \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      The quick run rebuilds returns from Excel, checks source hashes and reuses verified estimates (variance forecasts, VAR/DCC); VaR, ES and backtests are computed in the run. \texttt{--recompute} re-estimates inputs; \texttt{python run\_analysis.py} runs all seven outputs including bootstrap.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{1.9cm}X@{}}
+        \toprule
+        DataAgent & Checks the five Excel files, builds returns, splits samples by date \\
+        EDAAgent & Finds fat tails and clustering on the training sample \\
+        ModelAgent & Picks the valid candidate with lowest BIC within the suitable distribution family \\
+        DependenceAgent & Pulls VAR and CCC/DCC results \\
+        RiskAgent & Computes VaR, ES, backtests; flags the chosen candidate \\
+        CriticAgent & Checks process, handling of fix requests, records warnings \\
+        ReporterAgent & Renders the draft from recorded numbers \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Agent Track: Blackboard, Log and Planner}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{defenseblock}{Shared state and trace}
+        \tiny
+        \begin{itemize}
+          \item \textbf{Blackboard:} shared state of one run. EDA stores distribution recommendations; ModelAgent reads them and stores its choice; RiskAgent reads, calls forecast tools and writes risk tables; Critic may write errors or warnings. Each agent has restricted tools and blackboard permissions.
+          \item \texttt{results.json}: \texttt{best\_model}, \texttt{backtests}, \texttt{critic\_checks}, \texttt{revision\_history}. \texttt{trace.jsonl}: one event per line; each blackboard write carries a \textbf{hash} (a fingerprint of the content). Lines 30 and 48 both write \texttt{backtests} (80 rows) with different hashes.
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{defenseblock}{Scripted planner, optional LLM}
+        \tiny
+        \begin{itemize}
+          \item Planner proposes; Orchestrator validates dependencies, agent names and arguments, then runs. Submission uses the \textbf{scripted} planner (offline, reproducible).
+          \item LLM planner may reorder ready steps (e.g.\ RiskAgent before DependenceAgent). Invalid proposals (e.g.\ Reporter before Critic) are rejected and the run \textbf{falls back} to the script with a logged cause.
+          \item Tests: missing config $\Rightarrow$ 7 fallbacks, same quantitative results; local mock endpoint $\Rightarrow$ 5 accepted, 2 fallbacks, order swapped, all 10 compared result groups match. A real provider is a separate evaluation.
+          \item Limits: 16 dispatches, 2 revision rounds, 600 s; the Critic run logged 10 dispatches, 1 revision, $\approx$26 s.
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+  \vspace{2pt}\tiny Session 8 maturity: L1 tool chain, fixed orchestration, log; L2 multi-agent, permissions, evidence-backed revision, reviewer (\textbf{evidenced}); L3 validated LLM, fallback, empirical comparison (mock tests only).
+\end{frame}
+
+\begin{frame}{Agent Track: Critic Finds and Routes an Error}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Eight Critic checks.} (1) Sample/time: five sectors, 2,224 train / 742 test; forecasts complete per sector, method, level; 28/11/2023 uses data to 27/11; exceedance flags match loss $>$ VaR. (2) Candidate: valid estimates, decaying shocks, distribution consistent with fat-tail evidence; labels match across model, forecast and backtest. (3) Risk warnings: red Basel zone at 99\%; any method fully rejected by Kupiec UC.\\[4pt]
+      \textbf{Lab test:} \texttt{--inject-normal} forces the first recommendation to Normal; EDA still records its evidence. ModelAgent first chose GARCH-n for all five; after restoration: EGARCH-$t$ for Banks, Consumer Goods, Real Estate; GJR-$t$ for Technology and Steel. All eight methods remain in every backtest.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{1.1cm}>{\bfseries}p{2cm}X@{}}
+        \toprule
+        Line & Event & Meaning \\
+        \midrule
+        12 & lab\_injection & Forces Normal \\
+        34--36 & revision, ModelAgent & Critic sees choice contradicting fat tails; re-dispatch \\
+        43--44 & two risk tools & VaR, ES, backtests recomputed \\
+        49--53 & re-check & All five sectors change; line 53: no errors left \\
+        54--57 & draft, pending & Reporter drafts; reviewer = pending \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Agent Track: Numbers Before and After the Fix --- Banks L1, 99\%}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{tabularx}{\linewidth}{@{}X r r@{}}
+        \toprule
+        \textbf{Banks} & \textbf{Before (GARCH-n)} & \textbf{After (EGARCH-$t$)} \\
+        \midrule
+        Mean VaR 99\% & 2.76\% & 3.22\% \\
+        Mean ES 99\% & 3.17\% & 4.50\% \\
+        Exceedances & 11 & 7 \\
+        Kupiec UC $p$ & 0.218 & 0.876 \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{4pt}\\
+      \scriptsize Both use 742 sessions; expected exceedances $742\times1\%=7.42$ (an average, whereas observed counts are integers). Both Kupiec $p>0.05$: coverage not rejected for either. The change mixes variance form \emph{and} distribution; to isolate Student-$t$, compare GARCH-n vs GARCH-$t$.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \begin{defenseblock}{Selection vs. later performance}
+        For Technology at 99\%, the agent chose GJR-$t$ by training BIC; Output 7 later shows EGARCH-$t$ has the lowest FZ0. One asks which model was chosen \emph{before} seeing results; the other which scored best \emph{afterwards}.
+      \end{defenseblock}
+      \vspace{4pt}
+      \begin{defenseblock}{Why a warning remains}
+        Steel L4 at 95\%: expected 37.1 exceedances, observed only $\approx$12--24 for all eight methods, all Kupiec $p<0.05$: too few. The agent keeps the finding in the draft for independent-data follow-up. The ZIP run awaits group approval.
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Live Demo and Reproducing the Run}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Two-minute script (\texttt{LIVE\_DEMO.html}, offline).}
+      \begin{tabularx}{\linewidth}{@{}>{\color{accent}\bfseries}p{1.5cm}X@{}}
+        \toprule
+        0:00--0:22 Data & Five sector closes; 2,966 returns each: 2,224 to learn, 742 to test; each forecast uses data up to the previous session. \\
+        0:22--0:40 Agents & One job per agent; Python computes; the orchestrator assigns, the log records. \\
+        0:40--1:12 VaR/ES & Banks L1 99\%: EGARCH-$t$ 7 exceedances vs 7.42 expected; switch to 95\% to see 37.1. \\
+        1:12--1:31 Correlation & DCC: 0.472 $\to$ 0.620 $\to$ 0.645. \\
+        1:31--2:00 Critic & Forced Normal contradicted EDA; re-selection and risk rerun; exceedances 11 $\to$ 7; draft pending approval. \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \textbf{Windows (PowerShell, Python 3.12):}
+      {\ttfamily\tiny
+      python -m pip install -r requirements.txt\\
+      python agent\_track/multi\_agent\_risk.py\\
+      \ \ --inject-normal --run-dir agent\_track/run\_practice\\
+      python agent\_track/multi\_agent\_risk.py\\
+      \ \ --review approve --run-dir agent\_track/run\_practice}\\[3pt]
+      \texttt{approve} writes \texttt{report\_final.md} once checks pass; \texttt{reject} logs refusal and keeps the draft. Add \texttt{--recompute} (output \texttt{run\_recomputed}) to re-estimate; \texttt{--planner scripted|llm} and \texttt{python agent\_track/planners.py <run\_a> <run\_b>} compare planners (\texttt{same\_quantitative\_results}, \texttt{validated\_llm\_decisions}, \texttt{fallback\_dispatches}).\\[3pt]
+      Always state sector, model, level and date range with a number: 3.23\% (VaR on 15/04/2024) is not 3.22\% (mean VaR over 742 sessions).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%=============================================================
+\begin{frame}{Key Takeaways}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{defenseblock}{What we found}
+        \begin{itemize}
+          \item Steel is most volatile (28.80\%); Consumer Goods least (15.75\%).
+          \item Banks has the longest half-life (37.4) but persistence gaps are not statistically distinguishable.
+          \item Bank--Real Estate correlation rises in stress (0.472 $\to$ 0.645); no directional Granger evidence.
+          \item Model choice and distribution change risk rankings; EGARCH-$t$ for Banks gives 7 vs 7.42 expected exceedances.
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{defenseblock}{Limits}
+        \begin{itemize}
+          \item Index-level data without weights or constituents.
+          \item Exploratory VAR/IRF; Cholesky-order sensitivity.
+          \item Rare 99\% exceedances limit test power; Steel 95\% warning.
+          \item LLM planner evidenced only by simulated tests.
+        \end{itemize}
+      \end{defenseblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+{\setbeamercolor{background canvas}{bg=primary}
+\begin{frame}[plain]
+  \centering\vspace*{2cm}
+  {\color{secondary}\LARGE\bfseries Thank You!}\par
+  \vspace*{0.3cm}
+  {\color{textlight}\normalsize Questions \& Comments are Welcomed}\par
+  \vspace*{0.8cm}
+  {\color{accent}\rule{3cm}{2pt}}\par
+  \vspace*{0.8cm}
+  {\color{textlight!80}\small ATFB $\cdot$ Group 10}\par
+\end{frame}}
+
+\end{document}

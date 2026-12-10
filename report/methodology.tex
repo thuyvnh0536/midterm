@@ -1,0 +1,99 @@
+\chapter{Methodology}
+\label{ch:method}
+
+\section{Returns and Conditional Variance}
+
+Let $r_t=100\cdot\ln(P_t/P_{t-1})$ be the daily log return of a sector. To filter weak serial dependence before modeling volatility, we specify a conditional mean equation
+
+\begin{equation}
+r_t=\mu_t+\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,
+\end{equation}
+
+where $\mu_t$ is the conditional mean from a parsimonious ARMA$(p,q)$ model with $p,q\in\{0,1,2\}$ selected by the Bayesian Information Criterion (BIC) strictly on the 2,224-session training sample (6 January 2015 to 27 November 2023) so that model specification relies solely on historical estimation data without look-ahead bias. This selects ARMA(0,0) for Banks L1 and Technology L1, AR(1) for Consumer Goods L1 and Real Estate L2, and MA(1) for Steel L4 (although Banks L1 retains modest residual autocorrelation at $p=0.0117$). The innovations have conditional variance $\sigma_t^2$, and $z_t$ is i.i.d. with zero mean and unit variance, standard normal (suffix ``n'') or standardized Student-$t$ with $\nu$ degrees of freedom (suffix ``t''; a lower $\nu$ means fatter tails).
+
+The baseline model is the GARCH(1,1) (Engle, 1982; Bollerslev, 1986):
+
+\begin{equation}
+\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2,
+\end{equation}
+
+with $\omega>0$, $\alpha,\beta\geq0$. The parameter $\alpha$ measures the reaction to a shock and $\beta$ the carry-over of past variance, so persistence is $\alpha+\beta$. When $\alpha+\beta<1$ the model is mean-reverting: volatility drifts back to its long-run level after a shock. The shock half-life, the number of sessions needed for a variance shock's effect to halve, is
+
+\begin{equation}
+h=\frac{\ln(0.5)}{\ln(\alpha+\beta)},
+\end{equation}
+
+which is infinite when $\alpha+\beta\geq1$. Persistence differs from the level of volatility, which also depends on $\omega$.
+
+Three extensions test asymmetry and provide benchmarks. The GJR-GARCH (Glosten et al., 1993) adds a term $\gamma\cdot I(\varepsilon_{t-1}<0)\cdot\varepsilon_{t-1}^2$, so $\gamma>0$ means negative shocks raise variance more than positive shocks of the same size. The EGARCH (Nelson, 1991) models
+
+\begin{equation}
+\ln\sigma_t^2
+=
+\omega+\alpha\left(|z_{t-1}|-E|z|\right)
++\gamma z_{t-1}
++\beta\ln\sigma_{t-1}^2,
+\end{equation}
+
+where $\gamma<0$ has the same meaning. EWMA is the simplest benchmark,
+
+\begin{equation}
+\sigma_t^2=\lambda\sigma_{t-1}^2+(1-\lambda)r_{t-1}^2,
+\end{equation}
+
+with decay parameter $\lambda$. All GARCH-family models are estimated by (quasi-)maximum likelihood; the persistence results use the training-sample GARCH-t fit for all five sectors.
+
+\section{Cross-Sector Predictability and Dynamic Correlation}
+
+To ask whether one sector's past returns help predict another's, we use a vector autoregression. For the vector $\mathbf{r}_t$ of the five sector returns, a VAR$(p)$ is
+
+\begin{equation}
+\mathbf{r}_t=\mathbf{c}+\sum_{k=1}^{p}\mathbf{A}_k\mathbf{r}_{t-k}+\mathbf{u}_t.
+\end{equation}
+
+While the Bayesian Information Criterion (BIC) selects VAR(0), indicating no parsimonious linear predictability across sectors, we estimate a stable VAR(1) specification (selected by AIC) as an exploratory diagnostic to conduct pairwise Granger causality tests, impulse response functions, and variance decompositions; stability is checked through the eigenvalues of the companion matrix. Granger tests ask whether lagged returns of sector $j$ improve the prediction of sector $i$. The five sectors give 20 directed hypotheses, so we apply the Holm step-down adjustment (Holm, 1979) at the 5\% level, which tightens the significance threshold as the number of tests grows.
+
+For correlations, let $\mathbf{z}_t$ be the vector of standardized residuals from the univariate models. The DCC model (Engle, 2002) specifies
+
+\begin{equation}
+\mathbf{Q}_t=(1-a-b)\bar{\mathbf{Q}}+a\mathbf{z}_{t-1}\mathbf{z}_{t-1}'+b\mathbf{Q}_{t-1},
+\qquad
+\mathbf{R}_t=\operatorname{diag}(\mathbf{Q}_t)^{-1/2}
+\mathbf{Q}_t
+\operatorname{diag}(\mathbf{Q}_t)^{-1/2},
+\end{equation}
+
+where $\bar{\mathbf{Q}}$ is the unconditional covariance of $\mathbf{z}_t$, $\mathbf{R}_t$ is the time-varying correlation matrix, and $a$ and $b$ are the news and decay coefficients, whose sum governs how slowly correlations revert to their long-run level. The constant-correlation (CCC) model sets $\mathbf{R}_t=\mathbf{R}$. We compare the two by the quasi-log-likelihood of the correlation part (a descriptive measure of fit) and report, for each of the ten sector pairs, the standard deviation of the DCC correlation and its average in three regimes: Pre-COVID, Early COVID-19 (3 February to 30 June 2020) and Late-2022 financial stress (3 October to 30 December 2022). A DCC correlation describes how closely two sectors move together; it does not identify the shocks behind that movement, and neither DCC nor Granger tests establish a direction of transmission.
+
+\section{Downside Risk: VaR and ES}
+
+For a confidence level $c$ (95\% or 99\%), the one-day Value-at-Risk (VaR) is the loss exceeded with probability $1-c$:
+
+\begin{equation}
+VaR_t^c=-\left(\mu_t+\sigma_t q_{1-c}\right),
+\end{equation}
+
+where $q_{1-c}$ is the corresponding quantile of the innovation distribution. Expected shortfall (ES) is the average loss on days when VaR is exceeded,
+
+\begin{equation}
+ES_t^c=E[-r_t\mid-r_t>VaR_t^c],
+\end{equation}
+
+so it describes how bad the bad days are. Both are expressed as percent log losses.
+
+We forecast out of sample over a holdout of 742 sessions (28 November 2023 to 20 November 2026) with eight methods: EWMA with normal innovations, GARCH-n, GARCH-t, filtered historical simulation with GARCH-t (FHS GARCH-t, which resamples empirical standardized residuals), GJR-t, EGARCH-t, historical simulation and variance--covariance normal. All out-of-sample forecasts are generated using a 1,000-session rolling estimation window, with model parameters re-estimated every 20 trading sessions; between re-estimation dates, conditional means and variances are updated daily using new returns while parameter estimates remain fixed to avoid look-ahead bias. Five sectors, eight methods and two confidence levels give 80 sector--model--confidence results. We evaluate them with Kupiec's unconditional and Christoffersen's conditional coverage tests (Kupiec, 1995; Christoffersen, 1998), the lagged-hit dynamic quantile (DQ) test (Engle \& Manganelli, 2004), Basel traffic-light zones (Basel Committee on Banking Supervision, 1996) and ES calibration checks; because exceedances at 99\% are few, these tests have limited power and are read jointly. A high-VaR spell is a run of consecutive sessions in which the GARCH-t 99\% VaR exceeds the sector's own holdout 90th percentile, a retrospective measure relative to each sector's usual risk level.
+
+\section{Forecast Comparison and Statistical Significance}
+
+We score one-step-ahead variance forecasts $h_t$ against realized variance proxied by squared forecast errors, $v_t=e_t^2=(r_t-\hat{\mu}_t)^2$, using Quasi-Likelihood (QLIKE) (QLIKE; Patton, 2011) and Mean Absolute Error (MAE):
+
+\begin{equation}
+QLIKE=\frac{1}{T}\sum_{t=1}^{T}
+\left[\ln(h_t)+\frac{v_t}{h_t}\right],
+\qquad
+MAE=\frac{1}{T}\sum_{t=1}^{T}|v_t-h_t|.
+\end{equation}
+
+QLIKE penalizes under-prediction of variance more heavily than over-prediction, whereas MAE measures absolute squared-error deviations directly; because only closing levels are available, $v_t$ is a noisy variance proxy. Pairwise loss differences are evaluated across the five parametric conditional-variance specifications (EWMA-n, GARCH-n, GARCH-t, GJR-t and EGARCH-t; 10 model pairs per sector across 5 sectors, yielding 50 comparisons) using Diebold--Mariano tests (Diebold \& Mariano, 1995) with HAC standard errors and Holm adjustment.
+
+Differences across sectors are assessed with a paired circular block bootstrap (Politis \& Romano, 1992) on the 2,223 matched training observations, which measures finite-sample uncertainty (the sampling noise from observing only one stretch of history) by resampling whole blocks of 20 or 40 consecutive dates, preserving serial dependence and cross-sector alignment. For each of the ten sector pairs, we draw 399 bootstrap replications (199 for the computationally intensive block-length-40 GARCH-t persistence refits) to construct 95\% confidence intervals for the difference in annualized volatility and GARCH-t persistence, testing the null of equality with Holm adjustment at the 5\% level (full confidence intervals are in 07\_cross\_sector\_bootstrap.csv; Section 5.1 and Table 7 summarize rejection counts). Because the number of replications is finite, every bootstrap decision carries a finite-simulation $p$-value resolution, which is coarsest for the 199-replication persistence tests. Finally, to examine regime sensitivity, we refit GARCH-t on subperiods, including Post-COVID (2022+), and flag fits with no finite half-life.

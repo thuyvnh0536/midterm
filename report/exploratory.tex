@@ -1,0 +1,32 @@
+
+\chapter{Exploratory Analysis}
+\label{ch:eda}
+
+\section{Prices and Returns}
+Daily log returns are computed as $100\cdot\ln(P_{i,t}/P_{i,t-1})$, so that all return statistics are in percent; plots of the daily closing levels and log returns are provided in Appendix C (Figures C1--C2).
+
+\section{Summary Statistics and Normality}
+Table~\ref{tab:summary} reports the full-sample statistics.
+
+\begin{table}[!htbp]
+\tabfont\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Descriptive statistics of daily log returns (\%), N = 2,966 per sector}\label{tab:summary}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Sector & Mean & SD & \shortstack[r]{Ann.\\vol. (\%)} & Skewness & \shortstack[r]{Excess\\kurtosis} & Min & Max & JB statistic\\
+\midrule
+Banks L1 & 0.068 & 1.514 & 24.04 & $-0.468$ & 3.712 & $-7.099$ & 6.840 & 1,803.87\\
+Technology L1 & 0.058 & 1.496 & 23.74 & $-0.115$ & 3.621 & $-7.191$ & 6.705 & 1,619.98\\
+Consumer Goods L1 & 0.039 & 0.992 & 15.75 & $-0.662$ & 6.445 & $-6.917$ & 8.264 & 5,328.38\\
+Real Estate L2 & 0.074 & 1.435 & 22.79 & $-0.268$ & 3.268 & $-7.278$ & 6.951 & 1,349.70\\
+Steel L4 & 0.051 & 1.814 & 28.80 & $-0.103$ & 2.108 & $-7.492$ & 6.759 & 551.72\\
+\bottomrule
+\end{tabular}
+\tabnote{Note. Source: 02\_descriptive\_statistics.csv. Annualized volatility is the daily SD multiplied by $\sqrt{252}$. All Jarque--Bera (JB) $p$-values are numerically indistinguishable from zero (the largest is $1.6\times10^{-120}$, for Steel L4).}
+\end{table}
+
+Three features stand out. Steel L4 has the highest annualized volatility (28.80\%) and Consumer Goods L1 the lowest (15.75\%); these describe the whole sample and are not forecasts. Every sector is negatively skewed (large losses are more frequent than equally large gains) and heavy-tailed (extreme moves occur more often than a normal distribution allows), and the Jarque--Bera test rejects normality decisively for all five (see normal QQ plots in Appendix C, Figure C3). Finally, scale and tail shape differ: Consumer Goods L1 is the calmest sector but has the highest excess kurtosis (6.445) and the largest single gain (+8.26\%), whereas Steel L4 is the most volatile but has the lowest excess kurtosis (2.108).
+
+\section{Dependence in Returns and Volatility}
+Autocorrelation functions (Appendix C, Figure C4) confirm clear serial dependence in absolute and squared returns. Volatility clusters (Cont, 2001), since turbulent days tend to follow turbulent days, which motivates models of time-varying variance with heavy-tailed innovations and suggests that Gaussian VaR will understate extreme losses. Full diagnostic statistics are reported in Appendix C (Tables C.1--C.2). For all five log-price series, Augmented Dickey--Fuller (ADF) tests (Dickey \& Fuller, 1979) fail to reject a unit root ($p=0.44$--$0.99$) and KPSS tests (Kwiatkowski et al., 1992) reject stationarity at the 1\% level, whereas for log returns, ADF rejects a unit root ($p<0.001$) and KPSS does not reject stationarity at 5\% ($p>0.08$), confirming that returns are stationary. Furthermore, 10-lag Ljung--Box tests (Ljung \& Box, 1978) detect weak linear autocorrelation in returns for four sectors ($p\leq0.040$, though not for Steel L4 at $p=0.112$), while Ljung--Box tests on squared returns and 10-lag ARCH-LM tests strongly reject the null of constant variance across all five sectors ($p<10^{-40}$).

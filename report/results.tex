@@ -1,0 +1,171 @@
+\chapter{Results and Discussion}
+\label{ch:results}
+
+\section{Volatility Level versus Shock Persistence}
+
+Table~\ref{tab:garch} reports the GARCH-t estimates on the common training sample. All five fits are mean-reverting, so volatility shocks eventually fade, and the coefficients $\alpha$ and $\beta$ are significant at conventional levels. Post-estimation diagnostics on standardized innovations ($z_t=\hat{\varepsilon}_t/\sqrt{\hat{h}_t}$) confirm that GARCH-t absorbs conditional heteroskedasticity across all five indices, as Ljung--Box and ARCH-LM tests on squared standardized residuals show no remaining volatility clustering (for example, $p=0.522$ for squared standardized residuals in Banks L1). Mild linear autocorrelation persists in the standardized returns of Banks L1 (Ljung--Box $p=0.027$), consistent with its ARMA(0, 0) conditional mean specification.
+
+\begin{table}[!htbp]
+\tabfont\centering
+\setlength{\tabcolsep}{4pt}
+\caption{GARCH(1,1)-t estimates, training sample}\label{tab:garch}
+\begin{tabular}{lcccccc}
+\toprule
+Sector & \shortstack{Mean cond. vol.\\(\%)} & $\alpha$ & $\beta$ & $\alpha+\beta$ & \shortstack{Half-life\\(sessions)} & $\nu$\\
+\midrule
+Banks L1 & 1.557 & 0.1055 & 0.8761 & 0.9816 & 37.4 & 4.46\\
+Technology L1 & 1.405 & 0.1090 & 0.8691 & 0.9780 & 31.2 & 3.75\\
+Steel L4 & 1.863 & 0.1066 & 0.8684 & 0.9750 & 27.4 & 5.77\\
+Consumer Goods L1 & 0.980 & 0.1658 & 0.7899 & 0.9557 & 15.3 & 4.88\\
+Real Estate L2 & 1.280 & 0.1772 & 0.7771 & 0.9543 & 14.8 & 4.53\\
+\bottomrule
+\end{tabular}
+\tabnote{Note. Source: 04\_sector\_persistence\_garch\_t.csv. Half-life = $\ln(0.5)/\ln(\alpha+\beta)$. $\nu$ = Student-t degrees of freedom.}
+\end{table}
+
+\begin{figure}[!htbp]
+\tabfont\centering
+\safeimg{\figCondVol}{\textwidth}{2.2in}
+\caption{Estimated conditional volatility of the five sector indices (GARCH-t).}\label{fig:condvol}
+\end{figure}
+
+Persistence is highest for Banks L1 (0.9816, half-life 37.4 sessions) and lowest for Real Estate L2 (0.9543, 14.8 sessions). Steel L4, the most volatile sector (Table 2), ranks only third in persistence (0.9750, 27.4 sessions), and Consumer Goods L1, the calmest, ranks fourth, so the size of volatility and the duration of shocks are separate properties (Figure~\ref{fig:condvol}). Consumer Goods L1 and Real Estate L2 react most strongly to the latest shock ($\alpha$ of 0.166 and 0.177) but carry little of it forward ($\beta$ of 0.790 and 0.777), so their spikes fade quickly, whereas Banks L1, Technology L1 and Steel L4 react less ($\alpha$ near 0.11) but retain more past variance ($\beta$ near 0.87--0.88). Technology L1 has the lowest $\nu$ (3.75), implying the heaviest tails.
+
+Asymmetry appears in every sector: the GJR coefficient $\gamma$ is positive (0.074 for Steel L4 to 0.116 for Consumer Goods L1) and the EGARCH coefficient is negative ($-0.080$ for Consumer Goods L1 to $-0.048$ for Real Estate L2), each individually significant at 5\% (the weakest are Real Estate L2 for GJR, $p=0.046$, and Technology L1 for EGARCH, $p=0.042$, both unadjusted for multiple testing). Negative shocks therefore raise later variance more than positive ones.
+
+For annualized volatility, the paired block bootstrap rejects equality in 10 of 10 pairs at block length 20 and 9 of 10 at block length 40 after Holm correction at 5\%, so the volatility ordering is statistically supported. For GARCH-t persistence it rejects 0 of 10 pairs at both block lengths, so the ranking from Banks L1 down to Real Estate L2 is an observed ordering only: the data cannot tell the sectors' persistence apart once finite-sample uncertainty is accounted for.
+
+\section{Sector Interactions}
+
+BIC selects a VAR lag of 0, the reported VAR(1) is stable, and none of the 20 directed Granger hypotheses is rejected at 5\% after Holm adjustment. These results therefore provide no statistically significant evidence of linear cross-sector return predictability, although this finding pertains strictly to conditional mean returns. Although the estimated VAR(1) system is dynamically stable (companion spectral radius = 0.087), a multivariate Portmanteau test detects residual autocorrelation ($p=0.0017$). Moreover, impulse response functions and forecast error variance decompositions (FEVD) are highly sensitive to Cholesky variable ordering---for instance, the share of Technology L1's 10-step forecast error variance attributed to Banks L1 shocks drops from 37.00\% under the baseline ordering to 0.09\% when the ordering is reversed---reinforcing our treatment of VAR(1) strictly as an exploratory diagnostic.
+
+Conditional correlations tell a different story. DCC raises the correlation quasi-log-likelihood over CCC by 169.75, and the decay coefficient sum $a+b$ is 0.9784, which implies slow reversion toward the long-run level (about 32 sessions by the half-life formula of Section 4.1). The likelihood gain is descriptive, but it indicates that correlations vary over time. Among the ten pairs, the largest time-series standard deviation of the DCC correlation is for Consumer Goods L1 and Real Estate L2 (0.125) (Figure~\ref{fig:dcc}).
+
+\begin{figure}[!htbp]
+\tabfont\centering
+\safeimg{\figDCC}{\textwidth}{2.2in}
+\caption{CCC and DCC conditional correlations across sector pairs.}\label{fig:dcc}
+\end{figure}
+
+\begin{table}[!htbp]
+\tabfont\centering
+\setlength{\tabcolsep}{3pt}
+\caption{DCC correlations by regime}\label{tab:dcc}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccrccc@{}}
+\toprule
+Regime & \shortstack{First\\session} & \shortstack{Last\\session} & Sessions & \shortstack{Avg. pairwise\\corr.} & \shortstack{Banks L1--\\Real Estate L2} & \shortstack{Technology avg.\\pairwise corr.}\\
+\midrule
+Pre-COVID & 2015-01-07 & 2019-12-31 & 1,247 & 0.446 & 0.472 & 0.454\\
+Early COVID-19 & 2020-02-03 & 2020-06-30 & 104 & 0.598 & 0.620 & 0.582\\
+Late-2022 financial stress & 2022-10-03 & 2022-12-30 & 65 & 0.607 & 0.645 & 0.595\\
+\bottomrule
+\end{tabularx}
+\tabnote{Note. Source: 05\_dcc\_regime\_summary.csv.}
+\end{table}
+
+Table~\ref{tab:dcc} shows that the average pairwise correlation rises by roughly 0.15 from Pre-COVID to Early COVID-19 and by roughly 0.16 to Late-2022 stress, and the Bank--Real Estate correlation rises from 0.472 to 0.620 and then to 0.645. Technology's average pairwise correlation follows the same pattern, so the rise is not specific to banking--property. Two cautions apply: the stress windows are short (104 and 65 sessions) and the averages have no confidence intervals. The rise is consistent with shared exposure to financing conditions, the channel suggested by the World Bank (2026, Box 2), but it does not identify that channel or show contagion. Zero Granger rejections and time-varying correlations are not contradictory, since Granger tests concern predictability while DCC concerns same-day co-movement.
+
+\section{Downside Risk}
+
+\begin{table}[!htbp]
+\tabfont\centering
+\caption{GARCH-t holdout VaR and ES (mean, \% log loss), 28 Nov 2023--20 Nov 2026}\label{tab:var}
+\begin{tabular}{lcccc}
+\toprule
+Sector & VaR 95\% & ES 95\% & VaR 99\% & ES 99\%\\
+\midrule
+Banks L1 & 1.83 & 2.79 & 3.27 & 4.59\\
+Technology L1 & 2.50 & 3.97 & 4.67 & 6.83\\
+Consumer Goods L1 & 1.34 & 1.99 & 2.33 & 3.18\\
+Real Estate L2 & 2.57 & 3.73 & 4.35 & 5.80\\
+Steel L4 & 2.56 & 3.73 & 4.35 & 5.84\\
+\bottomrule
+\end{tabular}
+\tabnote{Note. Source: 06\_var\_es\_summary.csv; $n=742$ holdout sessions per sector.}
+\end{table}
+
+At 99\%, Technology L1 has the highest average GARCH-t VaR (4.67\%) and ES (6.83\%), followed by Steel L4 and Real Estate L2, whose 99\% VaR values are nearly identical (4.35\%). At 95\% the VaR ordering changes: Real Estate L2 (2.57\%) and Steel L4 (2.56\%) slightly exceed Technology L1 (2.50\%), although Technology L1 still has the highest 95\% ES (3.97\%). The ordering thus depends on the confidence level, because the deepest quantiles respond more to tail shape ($\nu$), meaning how much probability sits on extreme outcomes, than to overall scale.
+
+\begin{table}[!htbp]
+\tabfont\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Mean 99\% ES by method and sector (\%)}\label{tab:es}
+\begin{tabular}{lccccc}
+\toprule
+Method & Banks L1 & Technology L1 & Consumer Goods L1 & Real Estate L2 & Steel L4\\
+\midrule
+EWMA-n & 2.99 & 4.33 & 2.24 & 4.22 & 3.97\\
+GARCH-n & 3.17 & 4.27 & 2.32 & 4.27 & 4.40\\
+GARCH-t & 4.59 & 6.83 & 3.18 & 5.80 & 5.84\\
+FHS GARCH-t & 5.06 & 5.80 & 3.71 & 6.04 & 6.02\\
+GJR-t & 4.63 & 6.77 & 3.06 & 5.80 & 5.81\\
+EGARCH-t & 4.50 & 7.00 & 3.02 & 5.72 & 5.79\\
+Historical simulation & 5.77 & 6.04 & 4.27 & 5.34 & 6.68\\
+Variance--covariance normal & 3.72 & 4.20 & 2.65 & 3.91 & 5.49\\
+\bottomrule
+\end{tabular}
+\tabnote{Note. Source: 06\_var\_es\_summary.csv. Bold marks the highest value in each row.}
+\end{table}
+
+Table~\ref{tab:es} shows that the riskiest sector at 99\% depends on the method. Technology L1 is highest under four methods (EWMA-n, GARCH-t, GJR-t, EGARCH-t), Steel L4 under three (GARCH-n, historical simulation and variance--covariance normal) and Real Estate L2 under one (FHS GARCH-t). Under Gaussian GARCH the highest average 99\% ES belongs to Steel L4 (4.40\%), but under GARCH-t to Technology L1: the Gaussian model scales risk mainly by volatility, whereas Student-t models add tail weight, which favors the sector with the lowest $\nu$ (3.75). A risk ranking is therefore partly a statement about the assumed return distribution. Consumer Goods L1 has the lowest average 99\% ES under all eight methods. The longest high-VaR spell, defined relative to each sector's own holdout 90th percentile of GARCH-t 99\% VaR, lasted 25 trading sessions and belongs to Consumer Goods L1: the sector with the lowest risk level shows the longest relative episode of elevated risk, which is why the level of risk, the persistence of shocks and the duration of risk spells should not be merged into one ranking.
+
+Of 40 testable 99\% paths, the lagged-hit DQ test rejects 13 at 5\% before correction, well above the roughly 5\% expected if every model were correct, although the tests are uncorrected for multiple testing and tail hits are sparse. We therefore evaluate DQ, coverage, and ES calibration checks jointly alongside loss scores. Over the 742 holdout sessions, expected 99\% VaR exceedances equal 7.42. For Banks L1 at 99\%, EGARCH-t records 7 exceedances (Kupiec unconditional coverage $p=0.876$, Christoffersen conditional coverage $p=0.924$, DQ $p=0.087$) and 1 exceedance in the final 250 sessions (Basel green zone), whereas EWMA-n records 17 exceedances (Kupiec $p\approx0.0025$; 5 exceedances in the final 250 sessions, Basel yellow zone). For ES calibration, tested via the zero-mean condition $E[g_t]=0$ where
+
+\begin{equation}
+g_t=VaR_{t,\alpha}-ES_{t,\alpha}
++\frac{(L_t-VaR_{t,\alpha})^+}{\alpha},
+\end{equation}
+
+EGARCH-t achieves the lowest 99\% joint FZ0 score (Patton et al., 2019) for Technology L1 (1.758, with 6 exceedances and conditional coverage $p\approx0.822$), yet the HAC-based ES test rejects zero-mean calibration ($p\approx0.0011$, mean $g_t=-1.33$ percentage points), showing that a favorable comparative score does not guarantee well-calibrated tail-loss magnitudes.
+
+In retrospective subperiod fits, GARCH-t for Technology L1 and Real Estate L2 in the Post-COVID (2022+) period shows no mean reversion, so no finite half-life exists under the reported specification, unlike their training-sample half-lives of 31.2 and 14.8 sessions (Table~\ref{tab:garch}). Persistence estimates are thus sensitive to the sample window, which does not establish that volatility is permanently explosive.
+
+\begin{figure}[!htbp]
+\tabfont\centering
+\safeimg{\figVaRBanks}{\textwidth}{2.5in}
+\caption{99\% VaR and ES forecasts, Banks L1 (holdout).}
+\label{fig:var_banks}
+\end{figure}
+
+\begin{figure}[!htbp]
+\tabfont\centering
+\safeimg{\figVaRSteel}{\textwidth}{2.5in}
+\caption{99\% VaR and ES forecasts, Steel L4 (holdout).}
+\label{fig:var_steel}
+\end{figure}
+
+Figures~\ref{fig:var_banks} and \ref{fig:var_steel} show the forecast paths for the two sectors that bracket the persistence and volatility results; the other three sectors appear in Appendix C.
+
+\section{Forecast Comparison and Statistical Inference}\label{sec:infer}
+
+The QLIKE Diebold--Mariano tests reject none of the 50 comparisons after Holm adjustment. By contrast, 20 of the 50 Diebold--Mariano comparisons based on Mean Absolute Error (MAE) are statistically significant after Holm adjustment, demonstrating that relative model rankings depend on the choice of loss function. The observed QLIKE rankings therefore summarize performance on this holdout without identifying a significantly better model, and we make no claim that any volatility specification is superior.
+
+\begin{table}[!htbp]
+\tabfont\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of inferential results}\label{tab:infer}
+\begin{tabular}{p{1.55in}p{2.05in}p{2.45in}}
+\toprule
+Question & Test or method & Result\\
+\midrule
+Cross-sector return predictability & Holm-adjusted Granger, 20 pairs, 5\% & 0 of 20 rejected\\
+Time-varying correlation & DCC vs CCC & Quasi-log-likelihood gain 169.75; $a+b=0.9784$\\
+Differences in annualized volatility & Paired block bootstrap, Holm 5\% & 10/10 (block 20), 9/10 (block 40) rejected\\
+Differences in GARCH-t persistence & Paired block bootstrap, Holm 5\% & 0/10 (block 20), 0/10 (block 40) rejected\\
+Variance forecast accuracy & QLIKE Diebold--Mariano, Holm 5\% & 0 of 50 rejected\\
+MAE forecast accuracy & MAE Diebold--Mariano, Holm 5\% & 20 of 50 rejected\\
+99\% VaR dynamic calibration & DQ test, uncorrected 5\% & 13 of 40 testable paths rejected\\
+\bottomrule
+\end{tabular}
+\tabnote{Note. Source: research\_findings.md; the MAE row is from the group's supplementary forecast-comparison results.}
+\end{table}
+
+Differences in the scale of volatility are thus statistically supported, while rank differences in persistence and in QLIKE forecast losses cannot be distinguished after correction. Persistence, DCC regime and downside-risk rankings are descriptions of this sample.
+
+\section{Discussion: Economic Channels as Hypotheses}
+
+Each channel from Section 1.2 suggests a comparison that the present data cannot complete. The highest bank persistence is compatible with the slowly revised expectations about credit losses and funding that the International Monetary Fund (2025, pp.~12--13) describes, but the bootstrap does not separate Banks L1 from other sectors. The late-2022 rise in the Bank--Real Estate correlation coincides with credit, liquidity and property-bond stress, but it is one regime average not tied to any dated financing variable. The heavy tails of Technology L1 ($\nu=3.75$) are consistent with valuation sensitivity to contract and demand news (FPT Corporation, 2026), and Steel's high volatility and Gaussian ES match its exposure to construction demand and raw-material costs (Vietnam Steel Corporation, 2026, pp.~32--33; World Steel Association, 2026).
+
+In practice, a bank holding sector equity should monitor for several sessions after a shock where decay is slow (Banks L1) and compare VaR and ES with subsequent breaches. For a fund, time-varying correlations imply that diversification weakens in stress, so calm-period correlations may overstate protection. For an investor, even the lowest-volatility sector can suffer a large loss (Consumer Goods L1's kurtosis), and which sector looks riskiest depends on the model chosen.
+
+The baskets span ICB levels L1, L2 and L4 and differ in breadth, and constituent weights are unavailable. Index closes are not subject to the trading bands that apply to individual securities (Vietnam Exchange, 2026, Arts.~31--32), so we flag rather than test the largest moves. Close-to-close returns give a noisy variance proxy, tail backtests have low power at 99\%, the post-COVID flags rest on a short subsample, and the analysis does not capture portfolio execution or business cash flows.
