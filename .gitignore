@@ -39,3 +39,17 @@ Thumbs.db
 .env
 .env.*
 *.log
+
+# LaTeX build artifacts
+*.aux
+*.lof
+*.lot
+*.out
+*.toc
+*.log
+*.xdv
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+*.synctex.gz
