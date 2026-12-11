@@ -75,6 +75,33 @@ Packaged CSV and PNG results live in `outputs_sector_volatility/`. The five orig
 | `outputs_sector_volatility/research_findings.md` | Links each measured result to the study questions |
 | `outputs_sector_volatility/economic_context.md` | Cited economic background for interpretation |
 
+## Folder structure
+
+midterm/
+├── agent_track/                  # Agent track component of the project
+├── analysis/                     # Analysis code and notebooks
+│   ├── analysis_config.py        # Analysis configuration
+│   ├── data_processing.py        # Data cleaning and processing
+│   ├── inference.py              # Statistical inference
+│   ├── research_findings.py      # Summary of research findings
+│   ├── risk_analysis.py          # Risk analysis
+│   ├── sector_interactions.py    # Interactions between sectors
+│   └── time_series.py            # Time series analysis
+├── data/                         
+│   └── raw/                      # 5 Fiin-pro raw data files
+├── outputs_sector_volatility/    # Sector volatility analysis results
+├── presentation/                 
+│   └── brief.tex                 # Presentation construction source files
+├── report/
+│   └── main.tex                  # Report construction source files
+├── .gitignore
+├── midterm_template.ipynb        # Final analysis notebook
+├── README.md                     # Project documentation
+├── REPORT.pdf                    # Final written report
+├── requirements.txt              # Python dependencies
+├── run_analysis.py               # Main script to run the analysis
+└── SLIDE.pdf                     # Final presentation slides
+
 ---
 ## Known data limitations
 
