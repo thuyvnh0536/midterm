@@ -14,7 +14,7 @@ env/
 .ipynb_checkpoints/
 
 # ===== Dữ liệu thô FiinProX (dữ liệu bản quyền, KHÔNG đưa lên GitHub) =====
-data/raw/
+# data/raw/
 
 # ===== Output chạy thử =====
 scratch_results/
