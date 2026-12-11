@@ -16,19 +16,19 @@ def _number(value, digits=3):
 def render_draft(res):
     dataset, options = res["dataset"], res["experiment"]
     lines = [
-        "# Bản nháp Agent Track · Nhóm 10", "",
-        "Bản nháp cho nhóm đối chiếu. Mọi số liệu bên dưới được lấy từ blackboard.",
-        "Xem dữ liệu máy đọc trong `results.json` và dấu vết trong `trace.jsonl`.", "",
-        "## Nguồn và thiết kế ngoài mẫu", "",
-        "Các ngành FiinProX gồm " + ", ".join(dataset["sectors"]) + ".",
-        f"{dataset['n']:,} phiên lợi suất đồng bộ từ {dataset['first_date']} đến {dataset['last_date']}. "
-        f"Chia theo thời gian thành {dataset['train_n']:,} phiên huấn luyện và {dataset['test_n']:,} phiên kiểm tra. "
-        f"Tập huấn luyện kết thúc {dataset['train_last_date']}. Dự báo đầu tiên là {dataset['test_first_date']}.",
-        f"Cửa sổ {options['window']:,} phiên, ước lượng lại mỗi {options['refit']} phiên. "
-        f"VaR và ES một phiên ở mức {' và '.join(str(n) + '%' for n in options['confidence_pct'])}.",
-        f"Nguồn ước lượng và dự báo phương sai: {res['forecast_provenance']['source']}.", "",
-        "## EDA và lựa chọn trên huấn luyện", "",
-        "| Ngành | JB p | ARCH-LM p | Độ nhọn vượt chuẩn | Phân phối gợi ý | ARMA | Chọn theo BIC | BIC | Độ dai dẳng |",
+        "# Agent Track Draft · Group 10", "",
+        "Draft for group cross-checking. All figures below are retrieved from the blackboard.",
+        "See the machine-readable data in `results.json` and the audit trail in `trace.jsonl`.", "",
+        "## Data Sources and Out-of-Sample Design", "",
+        "FiinProX industries include " + ", ".join(dataset["sectors"]) + ".",
+        f"{dataset['n']:,} synchronized return observations from {dataset['first_date']} to {dataset['last_date']}. "
+        f"Split chronologically into {dataset['train_n']:,} training observations and {dataset['test_n']:,} testing observations. "
+        f"The training set ends on {dataset['train_last_date']}. The first forecast is {dataset['test_first_date']}.",
+        f"A window of {options['window']:,} observations, with refitting every {options['refit']} observations. "
+        f"One-period VaR and ES at the {' and '.join(str(n) + '%' for n in options['confidence_pct'])} confidence levels.",
+        f"Source of variance estimation and forecasting: {res['forecast_provenance']['source']}.", "",
+        "## EDA and Training-Set Selection", "",
+        "| Sector | JB p | ARCH-LM p | Excess Kurtosis | Suggested Distribution | ARMA | BIC-Selected Model | BIC | Persistence |",
         "|---|---:|---:|---:|---|---|---|---:|---:|",
     ]
     for row in res["eda"]:
@@ -44,13 +44,13 @@ def render_draft(res):
     var = dep["var_summary"][0]
     dcc = next(row for row in dep["dcc_fit"] if row["model"] == "DCC-GARCH-t")
     lines.extend([
-        "", "## Tương tác liên ngành", "",
-        f"Phân tích VAR({var['lag_reported']}) có bán kính phổ {_number(var['companion_spectral_radius'])}. "
-        f"DCC cộng tham số tương quan được {_number(dcc['alpha_plus_beta'], 4)} "
-        f"và tăng log-likelihood so với CCC {_number(dcc['gain_from_CCC'], 2)} điểm. "
-        "Các thống kê mô tả mức liên hệ và khả năng dự báo giữa ngành.", "",
-        "## VaR, ES và backtest ứng viên đã chọn", "",
-        "| Ngành | Mô hình | Mức | VaR TB (%) | ES TB (%) | Số lần vượt | Kỳ vọng | UC p | IND p | CC p | Tổn thất phân vị | FZ0 | Basel |",
+        "", "## Intersectoral Dependence", "",
+        f"The VAR({var['lag_reported']}) analysis has a spectral radius of {_number(var['companion_spectral_radius'])}. "
+        f"DCC adds a correlation parameter sum of {_number(dcc['alpha_plus_beta'], 4)} "
+        f"and increases the log-likelihood relative to CCC by {_number(dcc['gain_from_CCC'], 2)} points. "
+        "These statistics describe the degree of intersectoral dependence and predictability.", "",
+        "## VaR, ES, and Backtesting of Selected Candidates", "",
+        "| Sector | Model | Level | Mean VaR (%) | Mean ES (%) | Hits | Expected Hits | UC p | IND p | CC p | Quantile Loss | FZ0 | Basel |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ])
     summaries = {(row["sector"], row["model"], row["confidence_pct"]): row for row in res["forecasts"]}
@@ -67,30 +67,30 @@ def render_draft(res):
             f"{row['basel_250_zone'] or '—'} |"
         )
     lines.extend([
-        "", "Bảng này hiển thị ứng viên đã chọn từ tập huấn luyện. Đọc tất cả phương pháp và hai mức tin cậy "
-        "trong `backtests` của `results.json`. Basel chỉ tính cho VaR 99% trên 250 phiên cuối. "
-        "Các kiểm định và điểm mất mát đánh giá dự báo ngoài mẫu.",
-        "", "## Phản biện và sửa đổi", "",
+        "", "This table displays candidates selected from the training set. Read all methods and both confidence levels "
+        "in the `backtests` section of `results.json`. Basel is calculated only for 99% VaR over the final 250 observations. "
+        "The tests and loss functions evaluate out-of-sample forecasts.",
+        "", "## Critique and Revisions", "",
     ])
     for revision in res["revision_history"]:
-        lines.append(f"Vòng sửa {revision['round']} dùng lại khuyến nghị từ EDA, chọn ứng viên rồi chạy lại VaR/ES và backtest.")
+        lines.append(f"Revision round {revision['round']} reused the EDA recommendations, selected candidates, and reran VaR/ES and backtesting.")
         before, after = revision["before_models"], revision["after_models"]
         for sector in dataset["sectors"]:
             if before[sector] != after[sector]:
                 lines.append(f"- {sector}: {before[sector]} → {after[sector]}.")
     if not res["revision_history"]:
-        lines.append("Lần chạy này dùng khuyến nghị EDA ngay từ đầu.")
+        lines.append("This run applied the EDA recommendations from the outset.")
     lines.extend([
-        "", "| Kiểm tra | Trạng thái | Nội dung |",
+        "", "| Check | Status | Details |",
         "|---|---|---|",
     ])
-    labels = {"pass": "Đạt", "warning": "Cảnh báo", "error": "Cần sửa"}
+    labels = {"pass": "Pass", "warning": "Warning", "error": "Needs revision"}
     for check in res["critic_checks"]:
-        scope = f" Mục liên quan gồm {', '.join(check['sectors'])}." if check["sectors"] else ""
+        scope = f" Related sectors include {', '.join(check['sectors'])}." if check["sectors"] else ""
         lines.append(f"| `{check['id']}` | {labels[check['status']]} | {check['message']}{scope} |")
     lines.extend([
-        "", "Giữ nguyên các cảnh báo backtest trong báo cáo. Thu thập thêm dữ liệu và thử thiết kế mới trên "
-        "một mẫu độc lập nếu cần đánh giá lại nhóm kết quả bị bác bỏ.", "",
+        "", "Retain all backtesting warnings in the report. Collect additional data and test a new design on "
+        "an independent sample if reassessment of the rejected results is necessary.", "",
     ])
     return "\n".join(lines)
 
@@ -167,8 +167,8 @@ def review_run(run_dir, decision):
     final_path = run_dir / "report_final.md"
     final = None
     if decision == "approve":
-        final = "# Bản đã được người dùng duyệt · Nhóm 10\n" + draft.partition("\n")[2]
-        final = final.replace("Bản nháp cho nhóm đối chiếu.", "Bản đã được duyệt từ bản nháp có dấu vết.", 1)
+        final = "# User-Approved Report · Group 10\n" + draft.partition("\n")[2]
+        final = final.replace("Draft for group cross-checking.", "Approved version based on the audited draft.", 1)
         review["final_sha256"] = text_digest(final)
     else:
         (run_dir / "report_final.md").unlink(missing_ok=True)

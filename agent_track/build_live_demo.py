@@ -42,12 +42,12 @@ def build(run: Path, baseline: Path | None, output: Path) -> None:
 
 
 PAGE = r"""<!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Live demo Agent Track · ATFB Nhóm 10</title>
+<title>Live demo Agent Track · ATFB Group 10</title>
 <style>
 :root { --navy:#142638; --navy-dark:#122131; --teal:#127464; --teal-dark:#095c4e; --mist:#d1eee5; --paper:#f5f6f1; --white:#fff; --text:#203244; --muted:#4e6574; --line:#d6ded9; --gold:#f1da9c; --shadow:0 16px 55px #11233213; }
 * { box-sizing:border-box }
@@ -137,39 +137,39 @@ summary { color:var(--teal-dark); font-weight:680; cursor:pointer }
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <div><p class="kicker">ATFB · Nhóm 10 · Session 8</p><h1>Live demo Agent Track</h1>
-    <p>Đo biến động và kiểm tra dự báo rủi ro cho chỉ số của năm ngành tại Việt Nam.</p></div>
-    <div class="demo-badge" id="surface-status">Bản nháp chờ duyệt</div>
+    <div><p class="kicker">ATFB · Group 10 · Session 8</p><h1>Live demo Agent Track</h1>
+    <p>Measure volatility and evaluate risk forecasts for the indices of five sectors in Vietnam.</p></div>
+    <div class="demo-badge" id="surface-status">Draft pending approval</div>
   </div>
 </header>
 <main>
 <div class="layout">
   <article class="panel">
-    <nav class="steps" id="steps" aria-label="Các màn demo"></nav>
+    <nav class="steps" id="steps" aria-label="Demo screens"></nav>
     <section id="stage" class="stage" aria-labelledby="stage-title" tabindex="-1"></section>
-    <div class="paging"><button id="previous" type="button">← Trước</button><span class="progress" id="progress" aria-live="polite"></span><button id="next" type="button">Tiếp →</button></div>
+    <div class="paging"><button id="previous" type="button">← Previous</button><span class="progress" id="progress" aria-live="polite"></span><button id="next" type="button">Next →</button></div>
   </article>
-  <aside class="side" aria-label="Hướng dẫn trình bày và chạy lại">
+  <aside class="side" aria-label="Presentation and rerun guide">
     <div class="side-section">
       <p id="timing" class="time"></p>
-      <h3>Gợi ý nói trong 2 phút</h3>
+      <h3>Suggested narration (2 min)</h3>
       <p id="cue"></p>
     </div>
     <div class="side-section">
-      <h3>Chạy lại trong Terminal</h3>
-      <p>Mở Terminal tại thư mục vừa giải nén và cài các thư viện trong <code>requirements.txt</code> trước.</p>
-      <div class="command"><code class="code-box" id="rerun">python agent_track/multi_agent_risk.py --inject-normal</code><button type="button" data-copy="rerun">Sao chép lệnh demo</button></div>
-      <p>Mở <code>agent_track/run/trace.jsonl</code> để đối chiếu lượt kiểm tra và lượt sửa. Trang này đọc kết quả đã nhúng sẵn và hoạt động offline.</p>
-      <details><summary>Cập nhật trang demo</summary><p>Sau khi chạy lại kịch bản, tạo lại file HTML từ kết quả mới.</p>
+      <h3>Rerun in Terminal</h3>
+      <p>Open Terminal in the extracted folder and install the libraries in <code>requirements.txt</code> first.</p>
+      <div class="command"><code class="code-box" id="rerun">python agent_track/multi_agent_risk.py --inject-normal</code><button type="button" data-copy="rerun">Copy demo command</button></div>
+      <p>Open <code>agent_track/run/trace.jsonl</code> to review the checking and revision rounds. This page reads the embedded results and works offline.</p>
+      <details><summary>Update demo page</summary><p>After rerunning the script, recreate the HTML file from the new results.</p>
       <code class="code-box">python agent_track/build_live_demo.py</code>
-      <p>Để giữ phần so sánh với lượt chạy sạch, chạy thêm hai lệnh bên dưới.</p>
+      <p>To keep the comparison with the clean run, run the following two commands.</p>
       <code class="code-box">python agent_track/multi_agent_risk.py --run-dir agent_track/run_clean
 python agent_track/build_live_demo.py --baseline-dir agent_track/run_clean</code></details>
     </div>
   </aside>
 </div>
-<footer class="foot">Nguồn của demo <a href="agent_track/run/results.json">results.json</a> · <a href="agent_track/run/trace.jsonl">trace.jsonl</a> · <a href="agent_track/run/report_draft.md">report_draft.md</a></footer>
-<noscript><p>Bật JavaScript trong trình duyệt để chuyển các màn và đọc kết quả trong file này.</p></noscript>
+<footer class="foot">Demo data from <a href="agent_track/run/results.json">results.json</a> · <a href="agent_track/run/trace.jsonl">trace.jsonl</a> · <a href="agent_track/run/report_draft.md">report_draft.md</a></footer>
+<noscript><p>Enable JavaScript in your browser to navigate through the screens and read the results in this file.</p></noscript>
 </main>
 <script type="application/json" id="run-data">__RUN_DATA__</script>
 <script>
@@ -198,9 +198,9 @@ const risks = objectRows(backtests);
 const sectors = (Array.isArray(dataset.sectors) ? dataset.sectors : configuration.sectors) || [...new Set(risks.map(x => x.sector))];
 const sampleRows = objectRows(results.model_sample);
 const sample = sampleRows.find(x => x.sector === "Banks L1") || sampleRows[0] || {};
-const statuses = {approved:"Người dùng đã duyệt", pending:"Bản nháp chờ duyệt", rejected:"Người dùng yêu cầu sửa", draft:"Bản nháp chờ duyệt", blocked:"Đang chờ xử lý"};
+const statuses = {approved:"User approved", pending:"Draft pending approval", rejected:"User requested revision", draft:"Draft pending approval", blocked:"Awaiting processing"};
 const reviewStatus = typeof review === "string" ? review : (review.status || review.decision || "pending");
-document.querySelector("#surface-status").textContent = statuses[reviewStatus] || "Xem trạng thái trong trace";
+document.querySelector("#surface-status").textContent = statuses[reviewStatus] || "Status in trace";
 let sector = sectors.includes("Banks L1") ? "Banks L1" : sectors[0];
 const levels = [...new Set(risks.map(x => Number(x.confidence_pct)).filter(Number.isFinite))].sort((a,b) => b - a);
 let level = levels[0];
@@ -223,30 +223,30 @@ function dataPanel() {
   const trainEnd = dataset.train_last_date || dataset.train_end || sample.train_end;
   const testStart = dataset.test_first_date || dataset.test_start || sample.test_start;
   const win = configuration.window ?? configuration.max_window ?? configuration.rolling_window ?? sample.rolling_window_n;
-  const refit = configuration.refit ? " Tham số được ước lượng lại mỗi " + format(configuration.refit) + " phiên." : "";
-  return title("Nguồn và mẫu", "Từ giá đóng cửa đến ngày kiểm tra", "DataAgent đọc bộ Excel FiinPro X, ghép các ngày có đủ chỉ số và tính lợi suất từ hai giá đóng cửa liên tiếp.")
-    + '<div class="metrics">' + metric(total,"Lợi suất mỗi ngành") + metric(train,"Phiên huấn luyện") + metric(nTest,"Phiên kiểm tra") + '</div>'
-    + '<ul class="pills" aria-label="Các chỉ số">' + sectors.map(x=>'<li>' + escapeHtml(x) + '</li>').join("") + '</ul>'
-    + '<p>Mẫu lợi suất từ <strong>' + date(starts) + '</strong> đến <strong>' + date(ends) + '</strong>. Ngày huấn luyện cuối là <strong>' + date(trainEnd) + '</strong>. Mẫu kiểm tra bắt đầu <strong>' + date(testStart) + '</strong>.</p>'
-    + highlight("Dự báo trước giờ biết kết quả", "Mỗi dự báo dùng dữ liệu đến phiên liền trước. Cửa sổ trượt có " + format(win) + " phiên." + refit);
+  const refit = configuration.refit ? " Parameters are refitted every " + format(configuration.refit) + " observations." : "";
+  return title("Data and Sample", "From Closing Prices to the Test Period", "DataAgent reads the FiinPro X Excel dataset, matches dates with complete index data, and calculates returns from consecutive closing prices.")
+    + '<div class="metrics">' + metric(total,"Returns per Sector") + metric(train,"Training Observations") + metric(nTest,"Test Observations") + '</div>'
+    + '<ul class="pills" aria-label="Indices">' + sectors.map(x=>'<li>' + escapeHtml(x) + '</li>').join("") + '</ul>'
+    + '<p>Return sample from <strong>' + date(starts) + '</strong> to <strong>' + date(ends) + '</strong>. The last training date is <strong>' + date(trainEnd) + '</strong>. The test sample begins <strong>' + date(testStart) + '</strong>.</p>'
+    + highlight("Forecasting Before Observing Outcomes", "Each forecast uses data up to the preceding observation. The rolling window contains " + format(win) + " observations." + refit);
 }
 function decisionsPanel() {
   const agents = [
-    ["DataAgent","Đọc và làm sạch dữ liệu năm chỉ số ngành."],
-    ["EDAAgent","Xem đuôi phân phối và cụm biến động trước khi gợi ý mô hình."],
-    ["ModelAgent","So sánh BIC và độ bền trong mẫu huấn luyện."],
-    ["DependenceAgent","Đọc và kiểm tra kết quả VAR, Granger và DCC của nhóm."],
-    ["RiskAgent","So sánh VaR, ES và kết quả backtest trên các phiên kiểm tra."],
-    ["CriticAgent","Đọc bằng chứng, phát hiện vi phạm và yêu cầu sửa."],
-    ["ReporterAgent","Dựng bản nháp từ kết quả đã kiểm tra."]
+    ["DataAgent","Read and clean data for the five sector indices."],
+    ["EDAAgent","Examine distribution tails and volatility clusters before recommending models."],
+    ["ModelAgent","Compare BIC and persistence in the training sample."],
+    ["DependenceAgent","Read and validate the group’s VAR, Granger, and DCC results."],
+    ["RiskAgent","Compare VaR, ES, and backtesting results over the test observations."],
+    ["CriticAgent","Review the evidence, detect violations, and request revisions."],
+    ["ReporterAgent","Generate a draft from the validated results."]
   ];
-  return title("Thiết kế", "Mỗi tác tử có một nhiệm vụ", "Orchestrator xếp lịch. Các tác tử chuyển kết quả qua vùng dữ liệu chung và mỗi lần ghi được lưu kèm mã băm.")
+  return title("Design", "Each Agent Has a Specific Task", "The Orchestrator schedules the workflow. Agents exchange results through shared data storage, and each write is recorded with a hash.")
     + '<ul class="diagram">' + agents.map(([a,b])=>'<li><strong>' + a + '</strong><span>' + b + '</span></li>').join("") + '</ul>';
 }
 function resultPanel() {
-  return title("VaR và ES", "Đọc kết quả dự báo rủi ro", "Khi mức lỗ thực vượt ngưỡng VaR, RiskAgent ghi nhận một lần vượt. Kỳ vọng là số lần vượt theo mức tin cậy.")
-    + '<div class="toolbar"><label>Ngành <select id="sector">' + sectors.map(x=>'<option ' + (x===sector?"selected":"") + '>' + escapeHtml(x) + '</option>').join("") + '</select></label>'
-    + '<label>Mức tin cậy <select id="level">' + levels.map(x=>'<option value="' + x + '" ' + (x===level?"selected":"") + '>' + format(x,1) + '%</option>').join("") + '</select></label></div><div id="risk-result"></div>';
+  return title("VaR and ES", "Reading Risk Forecast Results", "When the realized loss exceeds the VaR threshold, RiskAgent records an exceedance. The expected number is the number of exceedances implied by the confidence level.")
+    + '<div class="toolbar"><label>Sector <select id="sector">' + sectors.map(x=>'<option ' + (x===sector?"selected":"") + '>' + escapeHtml(x) + '</option>').join("") + '</select></label>'
+    + '<label>Confidence Level <select id="level">' + levels.map(x=>'<option value="' + x + '" ' + (x===level?"selected":"") + '>' + format(x,1) + '%</option>').join("") + '</select></label></div><div id="risk-result"></div>';
 }
 function renderRisk() {
   const div = document.querySelector("#risk-result");
@@ -254,28 +254,28 @@ function renderRisk() {
   const choice = models[sector] || {};
   const chosen = rows.find(row => row.selected_by_model_agent === true || row.model === choice.model);
   const latest = forecasts.find(row=>row.sector===sector && Number(row.confidence_pct)===Number(level) && row.model===chosen?.model);
-  let html = chosen ? '<div class="metrics">' + metric(chosen.hits,"Lần vượt · " + escapeHtml(chosen.model)) + metric(chosen.expected_hits,"Lần vượt kỳ vọng",2) + metric(chosen.cc_p,"p-value CC",3) + '</div>' : "";
-  if (latest) html += '<p class="note">Dự báo cho phiên ' + date(latest.last_date) + ' của mô hình được chọn theo BIC trong mẫu huấn luyện <strong>VaR ' + format(latest.last_var_pct,2) + '% · ES ' + format(latest.last_es_pct,2) + '%</strong>.</p>';
-  html += '<div class="table-wrap" role="region" aria-label="Bảng backtest" tabindex="0"><table><caption>Backtest theo ngành và mức tin cậy</caption><thead><tr><th scope="col">Mô hình</th><th scope="col">Lần vượt</th><th scope="col">p UC</th><th scope="col">p IND</th><th scope="col">p CC</th><th scope="col">FZ0</th><th scope="col">Basel</th></tr></thead><tbody>';
-  const zoneName = {Green:"Xanh",Yellow:"Vàng",Red:"Đỏ"};
+  let html = chosen ? '<div class="metrics">' + metric(chosen.hits,"Exceedances · " + escapeHtml(chosen.model)) + metric(chosen.expected_hits,"Expected Exceedances",2) + metric(chosen.cc_p,"p-value CC",3) + '</div>' : "";
+  if (latest) html += '<p class="note">Forecast for the observation dated ' + date(latest.last_date) + ' from the model selected by BIC in the training sample <strong>VaR ' + format(latest.last_var_pct,2) + '% · ES ' + format(latest.last_es_pct,2) + '%</strong>.</p>';
+  html += '<div class="table-wrap" role="region" aria-label="Backtesting table" tabindex="0"><table><caption>Backtesting by sector and confidence level</caption><thead><tr><th scope="col">Model</th><th scope="col">Exceedances</th><th scope="col">p UC</th><th scope="col">p IND</th><th scope="col">p CC</th><th scope="col">FZ0</th><th scope="col">Basel</th></tr></thead><tbody>';
+  const zoneName = {Green:"Green",Yellow:"Yellow",Red:"Red"};
   for (const row of rows) {
     const zone = zoneName[row.basel_250_zone];
     html += '<tr' + (row === chosen ? ' class="chosen"' : "") + '><td>' + escapeHtml(row.model) + '</td><td>' + format(row.hits) + '</td><td>' + format(row.uc_p,3) + '</td><td>' + format(row.ind_p,3) + '</td><td>' + format(row.cc_p,3) + '</td><td>' + format(row.fz0_loss,3) + '</td><td>' + (zone ? '<span class="zone ' + row.basel_250_zone + '">' + zone + '</span>' : "—") + '</td></tr>';
   }
-  html += '</tbody></table></div><p class="note">UC kiểm tra tần suất vượt VaR. IND kiểm tra các lần vượt có dồn cụm. CC kết hợp cả hai. FZ0 chấm VaR và ES cùng nhau, thấp hơn tốt hơn trên cùng mẫu. Đèn Basel áp dụng cho 250 phiên cuối ở mức 99%.</p>';
-  div.innerHTML = rows.length ? html : '<p>Không có dòng backtest cho bộ lọc này.</p>';
+  html += '</tbody></table></div><p class="note">UC tests the frequency of VaR exceedances. IND tests whether exceedances cluster. CC combines both tests. FZ0 jointly scores VaR and ES; lower values are better on the same sample. The Basel traffic-light system applies to the final 250 observations at the 99% level.</p>';
+  div.innerHTML = rows.length ? html : '<p>No backtesting rows are available for this filter.</p>';
 }
 function dependencePanel() {
-  const names = {"Pre-COVID":"Trước COVID-19","Early COVID-19":"Đầu COVID-19","Late-2022 financial stress":"Cuối năm 2022"};
+  const names = {"Pre-COVID":"Pre-COVID-19","Early COVID-19":"Early COVID-19","Late-2022 financial stress":"Late 2022"};
   const rows = objectRows(dependence.regime_summary);
   const bars = rows.map(row => {
     const value = Number(row["Banks L1 / Real Estate L2"]);
     if (!Number.isFinite(value)) return "";
     return '<li><span>' + escapeHtml(names[row.regime] || row.regime) + '</span><div class="bar" aria-hidden="true"><span style="width:' + Math.min(100, Math.max(0, value * 100)) + '%"></span></div><strong>' + format(value,3) + '</strong></li>';
   }).join("");
-  return title("Tương tác liên ngành", "Ngân hàng và Bất động sản cùng nhịp tới đâu?", "DependenceAgent trình bày kết quả DCC. Hệ số cao hơn cho thấy lợi suất hai ngành có xu hướng lên xuống cùng nhau mạnh hơn trong giai đoạn tương ứng.")
-    + (bars ? '<h3>Tương quan DCC trung bình theo giai đoạn</h3><ul class="corr">' + bars + '</ul><p class="note">Thang độ dài thanh từ 0 đến 1.</p>' : '<p>Xem bảng DCC trong <code>results.json</code>.</p>')
-    + highlight("Đọc cùng kiểm định VAR", "Tương quan mô tả mức độ đồng biến. VAR và Granger kiểm tra liệu lịch sử của ngành này bổ sung khả năng dự báo ngành kia. Để xác định quan hệ nhân quả kinh tế cần thêm bằng chứng.");
+  return title("Intersectoral Dependence", "How Closely Do Banking and Real Estate Move Together?", "DependenceAgent presents the DCC results. A higher coefficient indicates that returns in the two sectors tend to move more closely together during the corresponding period.")
+    + (bars ? '<h3>Average DCC Correlation by Period</h3><ul class="corr">' + bars + '</ul><p class="note">The bar scale ranges from 0 to 1.</p>' : '<p>See the DCC table in <code>results.json</code>.</p>')
+    + highlight("Interpret Alongside the VAR Test", "Correlation describes the degree of co-movement. VAR and Granger tests examine whether the history of one sector adds predictive information for another. Additional evidence is needed to establish an economic causal relationship.");
 }
 function criticPanel() {
   const rev = audit.filter(x=>["revision","revision_request","revision_completed","revision_started"].includes(x.event));
@@ -289,7 +289,7 @@ function criticPanel() {
     const fields = ["sector","model","confidence_pct","hits","expected_hits","uc_p","ind_p","cc_p","quantile_loss","fz0_loss","basel_250_zone"];
     const mapRows = (rows) => rows.map(x=>fields.map(field=>x[field] ?? null)).sort((a,b)=>JSON.stringify(a.slice(0,3)).localeCompare(JSON.stringify(b.slice(0,3))));
     const same = JSON.stringify(mapRows(savedRows)) === JSON.stringify(mapRows(risks));
-    comparison = '<p class="note">So với lượt chạy sạch, các cột kiểm tra chính của backtest sau sửa ' + (same ? "trùng khớp." : "có khác biệt. So sánh theo bảng JSON.") + '</p>';
+    comparison = '<p class="note">Compared with the clean run, the main backtesting statistics after revision ' + (same ? "match." : "differ. Compare them using the JSON tables.") + '</p>';
   }
   const iteration = history[0] || {};
   const issue = iteration.issues?.[0] || {};
@@ -299,33 +299,33 @@ function criticPanel() {
   const mainRow = (rows) => rows?.find(row=>row.sector === affected && Number(row.confidence_pct) === demonstrationLevel);
   const before = mainRow(iteration.before_primary);
   const after = mainRow(iteration.after_primary);
-  const correction = before && after ? '<div class="table-wrap" role="region" aria-label="Kết quả trước và sau sửa" tabindex="0"><table><caption>' + escapeHtml(affected) + ' · VaR ' + format(demonstrationLevel) + '%</caption><thead><tr><th scope="col">Lượt chạy</th><th scope="col">Mô hình</th><th scope="col">Lần vượt</th><th scope="col">VaR bình quân</th><th scope="col">ES bình quân</th></tr></thead><tbody>'
-    + [["Trước sửa",before],["Sau sửa",after]].map(([label,row])=>'<tr><td>' + label + '</td><td>' + escapeHtml(row.model) + '</td><td>' + format(row.hits) + '</td><td>' + format(row.mean_var_pct,2) + '%</td><td>' + format(row.mean_es_pct,2) + '%</td></tr>').join("")
+  const correction = before && after ? '<div class="table-wrap" role="region" aria-label="Results Before and After Revision" tabindex="0"><table><caption>' + escapeHtml(affected) + ' · VaR ' + format(demonstrationLevel) + '%</caption><thead><tr><th scope="col">Run</th><th scope="col">Model</th><th scope="col">Exceedances</th><th scope="col">Average VaR</th><th scope="col">Average ES</th></tr></thead><tbody>'
+    + [["Before revision",before],["After revision",after]].map(([label,row])=>'<tr><td>' + label + '</td><td>' + escapeHtml(row.model) + '</td><td>' + format(row.hits) + '</td><td>' + format(row.mean_var_pct,2) + '%</td><td>' + format(row.mean_es_pct,2) + '%</td></tr>').join("")
     + '</tbody></table></div>' : "";
   const targets = [...new Set(risks.filter(x => x.selected_by_model_agent).map(x => x.model))].join(", ");
   const count = history.length || rev.filter(x=>x.event === "revision").length || rev.length;
   const warnings = issues.filter(row=>row.severity === "warning");
   const scenario = configuration.inject_normal
-    ? "Lượt minh họa cố ý đưa vào lựa chọn Normal để thử xem tác tử kiểm tra có phát hiện mâu thuẫn với bằng chứng đuôi dày."
-    : "Tác tử kiểm tra đối chiếu mô hình và dự báo với bằng chứng huấn luyện và lịch kiểm tra.";
-  return title("Kiểm tra và duyệt", "Critic gửi lại việc khi phát hiện lỗi", scenario)
-    + (count ? highlight(format(count) + " lượt sửa đã ghi", "Critic yêu cầu đổi từ Normal sang Student-t. ModelAgent sửa lựa chọn, RiskAgent tính lại phần phụ thuộc và CriticAgent kiểm tra lần nữa.", "warning") : highlight("Nhật ký sửa", "Bản chạy đóng gói chưa có sự kiện sửa. Chạy lệnh minh họa để ghi nhận đường xử lý.", "warning"))
+    ? "The demonstration run deliberately includes the Normal distribution as a selection to test whether the critic agent detects the inconsistency with the evidence of heavy tails."
+    : "The critic agent compares models and forecasts against the training evidence and test schedule.";
+  return title("Review and Approval", "Critic Sends Work Back When an Error Is Detected", scenario)
+    + (count ? highlight(format(count) + " recorded revision rounds", "Critic requests a change from Normal to Student-t. ModelAgent updates the selection, RiskAgent recalculates the dependent components, and CriticAgent checks the results again.", "warning") : highlight("Revision Log", "The packaged run contains no revision events. Run the demonstration command to record the workflow.", "warning"))
     + correction
-    + (summaryText ? '<p class="note">Thông điệp trong trace <code>' + escapeHtml(summaryText) + '</code></p>' : "")
-    + (targets ? '<p class="note">Các mô hình được chọn theo ngành sau khi sửa <strong>' + escapeHtml(targets) + '</strong>.</p>' : "")
+    + (summaryText ? '<p class="note">Message in trace <code>' + escapeHtml(summaryText) + '</code></p>' : "")
+    + (targets ? '<p class="note">Models selected by sector after revision <strong>' + escapeHtml(targets) + '</strong>.</p>' : "")
     + comparison
-    + (warnings.length ? '<details><summary>' + format(warnings.length) + ' cảnh báo còn lại</summary><ul class="audit">' + warnings.map(row=>'<li>' + escapeHtml(row.sectors.join(", ")) + ' · ' + escapeHtml(row.message) + '</li>').join("") + '</ul></details>' : "")
-    + (checkRows.length ? '<details><summary>' + format(checkRows.length) + ' kiểm tra của Critic</summary><ul class="audit">' + checkRows.map(row=>'<li>' + escapeHtml(typeof row==="string" ? row : row.message || row.id) + ({pass:" · Đạt",warning:" · Cảnh báo",error:" · Cần sửa"}[row.status] || "") + '</li>').join("") + '</ul></details>' : "")
-    + '<details><summary>Nhật ký điều phối · ' + format(evidence.run.trace_count) + ' dòng toàn bộ</summary><ol class="audit">' + dispatches.map(row=>'<li><code>' + escapeHtml(row.detail?.agent ?? row.agent) + '</code>' + (row.detail?.reason ? ' · ' + escapeHtml(row.detail.reason) : '') + '</li>').join("") + '</ol>'
-    + (hashed.length ? '<p class="note">Mã băm các lần cập nhật <code>best_model</code> ' + hashed.map(row=>'<code>' + escapeHtml(row.hash.slice(0,12)) + '</code>').join(" → ") + '</p>' : '') + '</details>'
-    + highlight("Bước duyệt của con người", (statuses[reviewStatus] || "Xem trạng thái trong trace") + ". Người phụ trách đọc bản nháp và ghi quyết định trong Terminal.");
+    + (warnings.length ? '<details><summary>' + format(warnings.length) + ' remaining warnings</summary><ul class="audit">' + warnings.map(row=>'<li>' + escapeHtml(row.sectors.join(", ")) + ' · ' + escapeHtml(row.message) + '</li>').join("") + '</ul></details>' : "")
+    + (checkRows.length ? '<details><summary>' + format(checkRows.length) + ' Critic checks</summary><ul class="audit">' + checkRows.map(row=>'<li>' + escapeHtml(typeof row==="string" ? row : row.message || row.id) + ({pass:" · Pass",warning:" · Warning",error:" · Needs revision"}[row.status] || "") + '</li>').join("") + '</ul></details>' : "")
+    + '<details><summary>Orchestration log · ' + format(evidence.run.trace_count) + ' total entries</summary><ol class="audit">' + dispatches.map(row=>'<li><code>' + escapeHtml(row.detail?.agent ?? row.agent) + '</code>' + (row.detail?.reason ? ' · ' + escapeHtml(row.detail.reason) : '') + '</li>').join("") + '</ol>'
+    + (hashed.length ? '<p class="note">Hashes of <code>best_model</code> ' + hashed.map(row=>'<code>' + escapeHtml(row.hash.slice(0,12)) + '</code>').join(" → ") + '</p>' : '') + '</details>'
+    + highlight("Human Approval Step", (statuses[reviewStatus] || "See status in the trace") + ". The reviewer reads the draft and records the decision in Terminal.");
 }
 const stages = [
-  {label:"Dữ liệu", time:"0:00–0:22", narrate:"Nhóm đọc giá đóng cửa theo đúng chỉ số ngành. Phần đầu để chọn và ước lượng mô hình. Phần sau giữ riêng để kiểm tra dự báo.", body:dataPanel},
-  {label:"Các tác tử", time:"0:22–0:40", narrate:"Các tác tử làm từng phần theo quyền được cấp. Mọi số liệu do công cụ Python tạo và đường đi của kết quả nằm trong nhật ký.", body:decisionsPanel},
-  {label:"VaR và ES", time:"0:40–1:12", narrate:"Thử đổi ngành hoặc mức tin cậy. VaR là ngưỡng lỗ. ES đo độ nặng trung bình ở đuôi lỗ. Bảng kiểm tra cả số lần vượt lẫn sự dồn cụm.", body:resultPanel},
-  {label:"Tương quan", time:"1:12–1:31", narrate:"Với cặp Ngân hàng và Bất động sản, xem tương quan chuyển thế nào giữa ba giai đoạn. Đây là bằng chứng về đồng biến.", body:dependencePanel},
-  {label:"Critic và duyệt", time:"1:31–2:00", narrate:"Nhóm cố ý thử lựa chọn Normal. Mở dòng sửa để thấy người điều phối gọi lại ModelAgent, RiskAgent rồi CriticAgent. Bản nháp được chuyển cho người duyệt.", body:criticPanel}
+  {label:"Data", time:"0:00–0:22", narrate:"The team reads closing prices for the relevant sector indices. The first part is used to select and estimate models. The remaining observations are held out for forecast evaluation.", body:dataPanel},
+  {label:"Agents", time:"0:22–0:40", narrate:"Each agent performs its assigned task within its granted permissions. All figures are generated by Python tools, and the flow of results is recorded in the audit log.", body:decisionsPanel},
+  {label:"VaR and ES", time:"0:40–1:12", narrate:"Try changing the sector or confidence level. VaR is the loss threshold. ES measures the average severity in the loss tail. The table checks both the number of exceedances and their clustering.", body:resultPanel},
+  {label:"Correlation", time:"1:12–1:31", narrate:"For the Banking and Real Estate pair, examine how correlation changes across the three periods. This provides evidence of co-movement.", body:dependencePanel},
+  {label:"Critic and Approval", time:"1:31–2:00", narrate:"The team deliberately tests the Normal selection. Open the revision log to see the orchestrator call ModelAgent, RiskAgent, and then CriticAgent again. The draft is then sent to the reviewer.", body:criticPanel}
 ];
 function openStage(index, focus=false) {
   current = Math.max(0,Math.min(index,stages.length-1));
@@ -356,11 +356,11 @@ document.querySelector("#next").addEventListener("click",()=>openStage(current+1
 document.querySelector("[data-copy]").addEventListener("click", async (e)=>{
   const button=e.currentTarget;
   const code=document.getElementById(button.dataset.copy);
-  try { await navigator.clipboard.writeText(code.textContent);button.textContent="Đã sao chép"; }
+  try { await navigator.clipboard.writeText(code.textContent);button.textContent="Copied"; }
   catch {
     const range=document.createRange(); range.selectNodeContents(code);
     const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
-    button.textContent="Đã chọn · nhấn Ctrl+C";
+    button.textContent="Selected · press Ctrl+C";
   }
 });
 openStage(0);

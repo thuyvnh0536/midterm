@@ -141,7 +141,7 @@ class LLMPlanner(ScriptedPlanner):
         "Do not add statistics, extra fields, markdown, or explanation."
     )
 
-    def __init__(self, order, *, dependencies=None, requester=None, timeout=8.0):
+    def __init__(self, order, *, dependencies=None, requester=None, timeout=30.0):
         super().__init__(order, dependencies=dependencies)
         if not 0 < timeout <= 30:
             raise ValueError("LLM timeout must be in (0, 30] seconds.")

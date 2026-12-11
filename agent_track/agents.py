@@ -154,7 +154,7 @@ class CriticAgent(Agent):
             tuple(sectors) == self.config.targets and train_n >= self.config.max_window and len(dates) == train_n + test_n
             and dates.is_unique and dates.is_monotonic_increasing and len(sample) == len(sectors)
             and all(row["train_n"] == train_n and row["test_n"] == test_n for row in sample),
-            "Đối chiếu đủ năm ngành, số phiên, lịch đồng bộ và cửa sổ ước lượng.",
+            "Verify all five sectors, the number of observations, the synchronized timeline, and the estimation window.",
         )
 
         daily = self.read("daily_risk_state")
@@ -176,7 +176,7 @@ class CriticAgent(Agent):
             and daily["var_pct"].le(daily["es_pct"]).all()
             and daily["exceeded"].eq(daily["loss_pct"].gt(daily["var_pct"])).all()
         )
-        check("coverage_grid", shape_ok, "Cùng tập ngoài mẫu cho mọi ngành, mô hình và mức tin cậy. Kiểm tra ES, VaR và cờ vượt ngưỡng.")
+        check("coverage_grid", shape_ok, "The same out-of-sample sample is used for every sector, model, and confidence level. Check ES, VaR, and exceedance flags.")
 
         positions = dates.get_indexer(target)
         info = pd.DatetimeIndex(pd.to_datetime(daily["information_date"]))
@@ -190,18 +190,18 @@ class CriticAgent(Agent):
         refits = pd.DataFrame(self.read("forecast_provenance")["refit_rows"])
         causal_refits = self._check_refits(refits, dates, train_n, sectors)
         check("no_lookahead", causal_inputs and causal_refits,
-              "Dự báo có thông tin đến đúng phiên trước. Lịch refit, cửa sổ và lỗ quan sát khớp dữ liệu gốc.")
+              "Forecasts use information available up to the immediately preceding session. The refit schedule, window, and observed losses match the original data.")
 
         selected = self.read("best_model")
         invalid_models = [sector for sector, row in selected.items()
                           if not row["admissible"] or row["persistence"] is None or not 0 <= row["persistence"] < 1]
         check("selected_fit", set(selected) == set(sectors) and not invalid_models,
-              "Mô hình được chọn có ước lượng hợp lệ và cú sốc phương sai giảm dần.", sectors=invalid_models)
+              "The selected model has valid estimates and a decaying variance shock.", sectors=invalid_models)
         rec = self.read("eda_recommendation")
         tail_conflicts = [sector for sector, row in selected.items() if rec[sector]["dist"] == "t" and row["dist"] != "t"]
         check(
             "tail_distribution", not tail_conflicts,
-            "Phân phối sai số của mô hình được chọn phù hợp tín hiệu đuôi dày trên tập huấn luyện.",
+            "The selected model's error distribution matches the heavy-tail signal from the training data.",
             sectors=tail_conflicts, fix={"restore_eda_distribution": True},
         )
 
@@ -210,9 +210,9 @@ class CriticAgent(Agent):
         expected_primary = {(sector, row["model"], level)
                             for sector, row in selected.items() for level in CONFIDENCE_LEVELS}
         check("selected_forecasts", flags_sector == expected_primary and len(flags_sector) == len(primary),
-              "Ứng viên được chọn khớp nhãn trong bảng dự báo và backtest.")
+              "The selected model matches the flags in the forecast and backtest tables.")
         red = [row["sector"] for row in primary if row["confidence_pct"] == 99 and row["basel_250_zone"] == "Red"]
-        check("basel_zone", not red, "Kiểm tra vùng đỏ Basel của mô hình được chọn ở 99%.",
+        check("basel_zone", not red, "Check the Basel red zone for the selected model at 99%.",
               severity="warning", sectors=red)
         all_rejected = []
         for sector in sectors:
@@ -222,8 +222,8 @@ class CriticAgent(Agent):
                     all_rejected.append(f"{sector} · {level}%")
         check(
             "backtest_minimum", not all_rejected,
-            "Kiểm tra có ít nhất một phương pháp vượt qua kiểm định Kupiec UC theo ngành và mức tin cậy. "
-            "Giữ cảnh báo thực nghiệm để tránh chọn lại mô hình theo tập kiểm tra.",
+            "Check whether at least one method passes the Kupiec UC test for each sector and confidence level. "
+            "Keep the experimental warning to avoid re-selecting the model based on the test set.",
             severity="warning", sectors=all_rejected,
         )
         self.write("critic_checks", checks)
