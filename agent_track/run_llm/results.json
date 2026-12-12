@@ -22133,10 +22133,13 @@
     }
   ],
   "review": {
-    "status": "pending",
+    "status": "approved",
     "draft_sha256": "857eda5c14cab0f0d900330ca2790ec1192183eeb09bea97d1f10f8da4298d93",
     "results_sha256": "f1a33eaa88505d7079372d7668a4a37f8bfd333ed4cfc8b45ec510a735aa4707",
     "initial_trace_events": 64,
-    "trace_sha256": "8f6b91b30de61ad2404c526a811550991c1c16d71e598709196f880d4ba21cb8"
+    "trace_sha256": "8f6b91b30de61ad2404c526a811550991c1c16d71e598709196f880d4ba21cb8",
+    "decided_utc": "2026-12-12T02:09:21+00:00",
+    "method": "explicit_cli_review",
+    "final_sha256": "ab39317374f8018c002b3a96f4e4c309745e1a5a262b8642179ec4c8a4b54afd"
   }
 }
