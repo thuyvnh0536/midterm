@@ -131,11 +131,11 @@ See the [Agent Track guide](agent_track/README.md) to run the fixed or LLM plann
 |---|---|---|
 | Team member | *Vo Ngoc Hong Thuy* | *2412345079* |
 | Team member | *Nguyen Diep Minh Thu* | *2412345080* |
-| Team member | *Nguyen Bao Trang* | *2412345008* |
+| Team member | *Nguyen Bao Trang* | *2413345008* |
 | Team member | *Nguyen Hoang Khanh Linh* | *2412345042* |
 | Team member | *Danh Thi Bich Ngoc* | *2412345053* |
 
-**Instructor / supervisor:** *Le Thanh Trung*
+**Instructor / supervisor:** *Le Trung Thanh*
 
 **Course:** NHAE408 · *Foreign Trade University / Finance and Banking Faculty* · *Semester 1, 2026-2027*
 
