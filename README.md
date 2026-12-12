@@ -77,6 +77,7 @@ Packaged CSV and PNG results live in `outputs_sector_volatility/`. The five orig
 
 ## Folder structure
 
+```
 midterm/
 ├── agent_track/                  # Agent track component of the project
 ├── analysis/                     # Analysis code and notebooks
@@ -101,7 +102,7 @@ midterm/
 ├── requirements.txt              # Python dependencies
 ├── run_analysis.py               # Main script to run the analysis
 └── SLIDE.pdf                     # Final presentation slides
-
+```
 ---
 ## Known data limitations
 
